@@ -457,7 +457,7 @@ html.menu-open .menu{transform:none;visibility:visible;transition-delay:0s}
 .ct__main::after{content:'';position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(160,180,255,.25),rgba(160,180,255,0) 70%)}
 .ct__main h3{font:400 clamp(30px,6vw,44px)/1.1 var(--ff-d);margin:0}
 .ct__main p{margin:0;color:#C9CED8;font-size:17px}
-.ph-note{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0F1C5C;background:var(--foil);border-radius:999px;padding:4px 10px}
+.ph-note{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0F1C5C;background:var(--foil);border-radius:999px;padding:4px 10px}
 .ct__btns{display:grid;gap:10px;position:relative;z-index:1;margin-top:auto}
 @media(min-width:640px){.ct__btns{display:flex;flex-wrap:wrap}}
 .ct__list{list-style:none;margin:0;padding:6px 22px;background:#fff;border:1px solid var(--line);border-radius:28px}
@@ -570,7 +570,15 @@ html[data-theme="dark"] .qz__opt.is-on span{color:#4A5375}
 html[data-theme="dark"] .qz__prog i.on{background:var(--ink)}
 html[data-theme="dark"] .cart-count{background:#E9ECF2;color:var(--navy)}
 html[data-theme="dark"] .mbar__cart .cart-count{background:var(--navy);color:#fff}
-html[data-theme="dark"] .badge--promo,html[data-theme="dark"] .perks__list li:last-child,html[data-theme="dark"] .info:not(.info--light),html[data-theme="dark"] .ct__main{background:#16226A;border:1px solid var(--line-hi)}
+/* акцентные блоки: графит с серебряной кромкой вместо синего */
+html[data-theme="dark"] :is(.badge--promo,.perks__list li:last-child,.info:not(.info--light),.ct__main){background:linear-gradient(160deg,#24242B 0%,#18181D 100%);border:1px solid rgba(201,206,216,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-theme="dark"] .ct__main::after{background:radial-gradient(circle,rgba(220,225,235,.08),rgba(220,225,235,0) 70%)}
+/* белые кнопки на тёмном: графитовые с серебряной обводкой */
+html[data-theme="dark"] .btn--light{background:#2A2A31;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(201,206,216,.28)}
+html[data-theme="dark"] .btn--light:hover{background:#34343C}
+/* меню тоже чёрное */
+html[data-theme="dark"] .menu{background:#0B0B0E}
+html[data-theme="dark"] .menu__links a{border-bottom-color:rgba(255,255,255,.1)}
 /* шапка, панель, градиенты */
 html[data-theme="dark"] .hdr,html[data-theme="dark"] .mbar{background:rgba(11,11,14,.94)}
 html[data-theme="dark"] .hdr.is-scrolled{box-shadow:0 10px 30px -20px rgba(0,0,0,.8)}
