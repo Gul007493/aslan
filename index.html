@@ -33,6 +33,9 @@
   document.documentElement.classList.remove('no-js');
   document.documentElement.classList.add('js');
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('hov');
+  // сайт всегда открывается с первого экрана: не восстанавливаем старый скролл и не прыгаем по #якорю из адреса
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 </script>
 
 <style>
@@ -118,7 +121,10 @@ button{-webkit-tap-highlight-color:transparent}
 .menu-btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .menu-btn__ic{display:grid;gap:4px}
 .menu-btn__ic i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
-@media(max-width:399px){.cart-btn__lbl{display:none}.cart-btn{padding:0 10px}}
+.lang-btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font:800 13px/1 var(--ff-t);letter-spacing:.08em;cursor:pointer;transition:border-color .25s}
+.lang-btn:hover{border-color:var(--navy)}
+.btn.btn--lang{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media(max-width:399px){.cart-btn__lbl{display:none}.cart-btn{padding:0 10px}.lang-btn{padding:0 9px;letter-spacing:.04em}}
 @media(min-width:1024px){
   :root{--hdr:72px}
   .nav{display:flex;gap:26px;margin-right:8px}
@@ -169,7 +175,7 @@ html.menu-open .menu{transform:none;visibility:visible;transition-delay:0s}
 .hero__wall{position:relative;height:270px;margin-top:4px;pointer-events:none}
 @media(min-width:640px){
   .hero__cta{display:flex;flex-wrap:wrap}
-  .hero__wall{height:380px}
+  .hero__wall{height:380px;margin-top:44px}
 }
 @media(min-width:1024px){
   .hero{min-height:min(100svh,940px);flex-direction:row;align-items:center;padding:calc(var(--hdr) + 24px) 0 56px}
@@ -595,6 +601,7 @@ html.js [data-pull].in{opacity:1;transform:none}
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="hdr__act">
+      <button class="lang-btn" type="button" data-lang-toggle="short" lang="kk" aria-label="Қазақ тіліне ауысу">ҚАЗ</button>
       <button class="cart-btn" type="button" data-open-cart data-fly-target aria-label="Открыть корзину">
         <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
         <span class="cart-btn__lbl">Корзина</span>
@@ -628,6 +635,7 @@ html.js [data-pull].in{opacity:1;transform:none}
   <div class="menu__cta">
     <a class="btn btn--light" href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>Заказать в WhatsApp</a>
     <a class="btn btn--wb" href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb>Открыть на Wildberries</a>
+    <button class="btn btn--light btn--lang" type="button" data-lang-toggle="long" lang="kk">Қазақ тілінде</button>
   </div>
   <p class="menu__meta">Каждый день 10:00–20:00 · Доставка по Казахстану бесплатно</p>
 </div>
@@ -1131,6 +1139,161 @@ const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
 const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reduced = () => RM.matches;
 
+/* =============================================================
+   ЯЗЫК: русский / казахский
+   Ключ — русский текст, значение — казахский. Статичная разметка переводится
+   обходом текстовых узлов, динамика — через t() при отрисовке.
+   TODO(клиент): казахский текст желательно вычитать носителю языка.
+   ============================================================= */
+const LANG_KEY = 'aslan_lang';
+let LANG = (() => {
+  try { const s = localStorage.getItem(LANG_KEY); if (s === 'ru' || s === 'kk') return s; } catch (e) { /* приватный режим */ }
+  return /^kk/i.test(navigator.language || '') ? 'kk' : 'ru';
+})();
+const KK = {
+  // шапка, меню
+  'Каталог': 'Каталог', 'Подбор аромата': 'Хош иіс таңдау', 'Как заказать': 'Қалай тапсырыс беру', 'Контакты': 'Байланыс',
+  'Корзина': 'Себет', 'Меню': 'Мәзір', 'Закрыть ✕': 'Жабу ✕', '106 ароматов': '106 хош иіс', 'Фирменная полка': 'Фирмалық сөре',
+  'Borz и др.': 'Borz және т.б.', '4 вопроса': '4 сұрақ', 'Акция 2+1': '2+1 акциясы', 'Заказать в WhatsApp': 'WhatsApp-та тапсырыс беру',
+  'Открыть на Wildberries': 'Wildberries-те ашу',
+  'Каждый день 10:00–20:00 · Доставка по Казахстану бесплатно': 'Күн сайын 10:00–20:00 · Қазақстан бойынша жеткізу тегін',
+  'Разделы сайта': 'Сайт бөлімдері', 'Перейти к каталогу': 'Каталогқа өту', 'Aslan Parfum — наверх': 'Aslan Parfum — жоғарыға', 'Открыть корзину': 'Себетті ашу',
+  // hero
+  'Aslan Parfum · магазин парфюма в Караганде': 'Aslan Parfum · Қарағандыдағы парфюм дүкені',
+  'Парфюм,': 'Естеліктер', 'который дарит': 'сыйлайтын', 'воспоминания': 'парфюм',
+  'Парфюмерия по мотивам мировых брендов ·': 'Әлемдік брендтер желісі бойынша парфюмерия ·',
+  '30 мл от 15 000 ₸': '30 мл 15 000 ₸-ден бастап', '· Доставка по Казахстану бесплатно': '· Қазақстан бойынша жеткізу тегін',
+  'Акция': 'Бүкіл прайсқа', 'на весь прайс': 'акциясы', 'Каждый день 10:00–20:00': 'Күн сайын 10:00–20:00',
+  'Смотреть каталог': 'Каталогты көру', 'Подобрать аромат': 'Хош иіс таңдау',
+  'Мы есть на Wildberries — скидка −30%': 'Біз Wildberries-те бармыз — −30% жеңілдік',
+  // преимущества
+  'Почему Aslan Parfum': 'Неге Aslan Parfum', 'Турция и Швейцария': 'Түркия мен Швейцария', 'качество композиций': 'композициялар сапасы',
+  'Стойкость 2–7 дней': 'Төзімділігі 2–7 күн', 'на одежде': 'киімде', 'Доставка бесплатно': 'Жеткізу тегін',
+  'по всему Казахстану': 'бүкіл Қазақстан бойынша', 'Гарантия качества': 'Сапа кепілдігі', 'от Aslan Parfum': 'Aslan Parfum-нан',
+  'третий аромат — в подарок': 'үшінші хош иіс — сыйлыққа',
+  // полка
+  'Фирменная линейка': 'Фирмалық желі', 'Полка Aslan:': 'Aslan сөресі:', 'ароматы по нашему рецепту': 'біздің рецепт бойынша хош иістер',
+  'Эксклюзивные ароматы по фирменному рецепту магазина ·': 'Дүкеннің фирмалық рецепті бойынша эксклюзив хош иістер ·',
+  'Свайпай · Нажми на коробку, чтобы перевернуть': 'Сырғыт · Аудару үшін қорапты бас',
+  'Листай вниз — полка поедет · Наведи, чтобы перевернуть': 'Төмен айналдыр — сөре жылжиды · Аудару үшін курсорды апар',
+  'Листай → · Наведи, чтобы перевернуть': 'Әрі қарай айналдыр → · Аудару үшін курсорды апар',
+  '← Назад': '← Артқа', 'Дальше →': 'Әрі қарай →', 'Весь каталог ↓': 'Бүкіл каталог ↓',
+  'Прокрутить полку назад': 'Сөрені артқа айналдыру', 'Прокрутить полку дальше': 'Сөрені әрі қарай айналдыру',
+  // каталог
+  'Вся стена бутика —': 'Бутиктің бүкіл сөресі —', 'в твоём телефоне': 'сенің телефоныңда',
+  '106 ароматов по мотивам мировых брендов, все по 30 мл. Цена и кнопка — под каждой коробкой. Нажми на коробку, чтобы увидеть ноты.':
+    'Әлемдік брендтер желісі бойынша 106 хош иіс, барлығы 30 мл. Бағасы мен батырмасы — әр қораптың астында. Ноталарын көру үшін қорапты бас.',
+  'Категории': 'Санаттар', 'Поиск по названию': 'Атауы бойынша іздеу', 'Найти аромат, например Sauvage': 'Хош иіс іздеу, мысалы Sauvage',
+  'Сортировка': 'Сұрыптау', 'Как в бутике': 'Бутиктегідей', 'Сначала дешевле': 'Алдымен арзаны', 'Сначала дороже': 'Алдымен қымбаты',
+  'Показать ещё': 'Тағы көрсету', 'Все': 'Барлығы', 'Мужские': 'Ерлер', 'Женские': 'Әйелдер', 'Универсальные': 'Унисекс', 'Фирменные': 'Фирмалық',
+  'Фирменный': 'Фирмалық', 'Мужской': 'Ерлер', 'Женский': 'Әйелдер', 'Универсальный': 'Унисекс',
+  'Показать ещё {a} · осталось {b}': 'Тағы {a} көрсету · қалды {b}', 'Показано {a} из {b}': '{b} ішінен {a} көрсетілді',
+  'Не нашли «{q}». Напиши нам — подскажем похожий аромат.': '«{q}» табылмады. Бізге жаз — ұқсас хош иісті ұсынамыз.',
+  'В этой категории пока пусто.': 'Бұл санатта әзірге бос.', 'Спросить в WhatsApp': 'WhatsApp-та сұрау',
+  'Здравствуйте! Ищу аромат «{q}» — есть у вас?': 'Сәлеметсіз бе! «{q}» хош иісін іздеп жүрмін — сізде бар ма?',
+  // коробка и карточка
+  'Ноты': 'Ноталар', 'Ноты подскажет консультант в WhatsApp': 'Ноталарды WhatsApp-та кеңесші айтады', 'Взять с полки': 'Сөреден алу',
+  'Перевернуть коробку {n} — ноты и подробности': '{n} қорабын аудару — ноталар мен толығырақ',
+  'В корзину': 'Себетке', 'В корзину: {n}': 'Себетке: {n}', 'Добавлено': 'Қосылды',
+  // подбор
+  'Не знаешь, что выбрать?': 'Не таңдарыңды білмейсің бе?', 'Ответь на 4 вопроса': '4 сұраққа жауап бер',
+  'Подберём 3 аромата из каталога за полминуты. Понравится — добавишь в корзину или спросишь консультанта.':
+    'Жарты минутта каталогтан 3 хош иіс таңдаймыз. Ұнаса — себетке саласың немесе кеңесшіден сұрайсың.',
+  'Для кого аромат?': 'Хош иіс кімге арналған?', 'Ему': 'Ер адамға', 'мужские и универсальные': 'ерлер және унисекс',
+  'Ей': 'Әйел адамға', 'женские и универсальные': 'әйелдер және унисекс', 'Любой': 'Кез келген', 'подойдёт и ему, и ей': 'ерге де, әйелге де жарасады',
+  'Какое время года?': 'Жылдың қай мезгілі?', 'Весна и лето': 'Көктем мен жаз', 'лёгкие, свежие': 'жеңіл, сергек',
+  'Осень и зима': 'Күз бен қыс', 'тёплые, плотные': 'жылы, қою', 'Круглый год': 'Жыл бойы', 'универсально': 'әмбебап',
+  'Какой характер ближе?': 'Қай мінез жақын?', 'Свежий': 'Сергек', 'цитрусы, море, чистота': 'цитрус, теңіз, тазалық',
+  'Сладкий': 'Тәтті', 'ваниль, фрукты, пралине': 'ваниль, жемістер, пралине', 'Древесный': 'Ағаш иісті', 'кедр, сандал, уд': 'балқарағай, сандал, уд',
+  'Пряный': 'Дәмдеуішті', 'перец, табак, специи': 'бұрыш, темекі, дәмдеуіштер',
+  'Для какого случая?': 'Қандай жағдайға?', 'На каждый день': 'Күнделікті', 'офис, учёба, прогулки': 'кеңсе, оқу, серуен',
+  'На вечер': 'Кешке', 'встречи, ужин': 'кездесу, кешкі ас', 'Особый случай': 'Ерекше жағдай', 'праздник, свидание': 'мереке, кездесу',
+  'Вопрос {a} из {b}': 'Сұрақ {a} / {b}', '← Назад к прошлому вопросу': '← Алдыңғы сұраққа оралу', 'Готово!': 'Дайын!',
+  'Тебе подойдут эти три': 'Саған мына үшеуі жарасады', 'Твой выбор: {l}': 'Сенің таңдауың: {l}',
+  'Все 3 в корзину · один в подарок': 'Үшеуі де себетке · біреуі сыйлыққа', 'Пройти заново': 'Қайта өту',
+  'Здравствуйте! Прошёл подбор на сайте ({l}). Мне подошли: {n}. Подскажите, что из этого лучше выбрать?':
+    'Сәлеметсіз бе! Сайтта хош иіс таңдаудан өттім ({l}). Маған лайық: {n}. Қайсысын таңдаған дұрыс?',
+  // акция
+  'Акция на весь прайс': 'Бүкіл прайсқа акция', 'Бери три аромата —': 'Үш хош иіс ал —', 'плати за два': 'екеуіне ғана төле',
+  'Из каждых трёх ароматов в корзине самый недорогой — в подарок. Скидка считается сама, ничего вводить не нужно.':
+    'Себеттегі әр үш хош иістің ең арзаны — сыйлыққа. Жеңілдік өзі есептеледі, ештеңе енгізудің қажеті жоқ.',
+  'Например: Creed Aventus 18 000 + Dior Sauvage 15 000 + Bleu de Chanel 15 000 →': 'Мысалы: Creed Aventus 18 000 + Dior Sauvage 15 000 + Bleu de Chanel 15 000 →',
+  'Выбрать три аромата': 'Үш хош иіс таңдау', 'в подарок': 'сыйлыққа',
+  // как заказать
+  'Три шага —': 'Үш қадам —', 'и аромат едет к тебе': 'және хош иіс саған жолға шығады',
+  'Выбери ароматы': 'Хош иістерді таңда', 'Нажми «В корзину» под коробкой. Возьми три — один будет в подарок.': 'Қораптың астындағы «Себетке» батырмасын бас. Үшеуін ал — біреуі сыйлыққа.',
+  'Оформи корзину': 'Себетті рәсімде', 'Укажи имя, телефон и город. Сумма и скидка 2+1 уже посчитаны.': 'Атыңды, телефоныңды және қалаңды жаз. Сома мен 2+1 жеңілдігі есептеліп қойған.',
+  'Подтверди в WhatsApp': 'WhatsApp-та раста', 'Заказ откроется в WhatsApp готовым сообщением — просто нажми «Отправить».': 'Тапсырыс WhatsApp-та дайын хабарлама болып ашылады — тек «Жіберу» батырмасын бас.',
+  'По всему Казахстану — в любой город.': 'Бүкіл Қазақстан бойынша — кез келген қалаға.',
+  'Принимаем и подтверждаем заказы без выходных.': 'Тапсырыстарды демалыссыз қабылдап, растаймыз.',
+  'Или закажи на Wildberries со скидкой −30% →': 'Немесе Wildberries-тен −30% жеңілдікпен тапсырыс бер →',
+  // WB, отзывы, контакты, футер
+  'Удобнее заказывать через маркетплейс? Открой Aslan Parfum на Wildberries и оформи заказ там.': 'Маркетплейс арқылы тапсырыс беру ыңғайлы ма? Aslan Parfum-ды Wildberries-те ашып, тапсырысты сонда рәсімде.',
+  'Отзывы': 'Пікірлер', 'Что говорят': 'Сатып алушылар', 'покупатели': 'не дейді', 'Место для отзыва': 'Пікір орны',
+  'Здесь будет реальный отзыв покупателя из Instagram Aslan Parfum.': 'Мұнда Aslan Parfum Instagram-ынан сатып алушының нақты пікірі болады.',
+  'Имя покупателя': 'Сатып алушының аты', 'Смотреть Instagram': 'Instagram-ды көру',
+  'Приходи в бутик': 'Бутикке кел', 'или пиши нам': 'немесе бізге жаз', 'Адрес уточняется': 'Мекенжай нақтылануда',
+  'Караганда, бутик Aslan Parfum': 'Қарағанды, Aslan Parfum бутигі',
+  'Бутик с фирменными тёмно-синими коробками на полках. Точный адрес добавим совсем скоро — пока спроси его в WhatsApp.': 'Сөрелерінде фирмалық қою көк қораптары бар бутик. Нақты мекенжайды жақында қосамыз — әзірге WhatsApp-тан сұра.',
+  'Открыть в 2GIS': '2GIS-те ашу', 'Спросить адрес': 'Мекенжайды сұрау', 'WhatsApp для заказов': 'Тапсырысқа арналған WhatsApp',
+  'Часы работы': 'Жұмыс уақыты', 'Доставка': 'Жеткізу', 'Бесплатно по всему Казахстану': 'Бүкіл Қазақстан бойынша тегін',
+  'Парфюм, который дарит воспоминания': 'Естеліктер сыйлайтын парфюм', 'Разделы': 'Бөлімдер', 'Связь': 'Байланыс',
+  'скидка −30%': '−30% жеңілдік', 'Караганда · 10:00–20:00': 'Қарағанды · 10:00–20:00',
+  'Ароматы созданы по мотивам известных композиций. Товарные знаки принадлежат их владельцам.': 'Хош иістер белгілі композициялар желісі бойынша жасалған. Тауар белгілері олардың иелеріне тиесілі.',
+  '© 2026 Aslan Parfum, Караганда': '© 2026 Aslan Parfum, Қарағанды',
+  // корзина и заказ
+  'Корзина пока пуста. Выбери аромат на полке — цена и кнопка под каждой коробкой.': 'Себет әзірге бос. Сөреден хош иіс таңда — бағасы мен батырмасы әр қораптың астында.',
+  'Сумма': 'Сома', 'Скидка 2+1': '2+1 жеңілдігі', 'Итого': 'Барлығы', 'Оформление': 'Рәсімдеу', 'Имя': 'Аты', 'Город': 'Қала',
+  'Например, Караганда': 'Мысалы, Қарағанды', 'Адрес доставки': 'Жеткізу мекенжайы', '(необязательно)': '(міндетті емес)',
+  'Комментарий': 'Түсініктеме', 'Например: упаковать в подарок': 'Мысалы: сыйлыққа орау',
+  'Откроется WhatsApp с готовым сообщением — нажми «Отправить». Мы подтвердим заказ и доставку.': 'WhatsApp дайын хабарламамен ашылады — «Жіберу» батырмасын бас. Біз тапсырыс пен жеткізуді растаймыз.',
+  'Удобнее на WB?': 'WB-де ыңғайлы ма?',
+  'Открыть корзину, товаров: {n}': 'Себетті ашу, тауарлар: {n}', '🎁 Бесплатно по 2+1': '🎁 2+1 бойынша тегін', ' ({n} шт.)': ' ({n} дана)',
+  'Убрать одну штуку: {n}': 'Бір дананы алып тастау: {n}', 'Количество': 'Саны', 'Добавить ещё одну: {n}': 'Тағы біреуін қосу: {n}', 'Удалить': 'Жою',
+  'Добавь ещё два аромата — третий будет в подарок 🎁': 'Тағы екі хош иіс қос — үшіншісі сыйлыққа 🎁',
+  'Добавь ещё один аромат — он будет в подарок 🎁': 'Тағы бір хош иіс қос — ол сыйлыққа 🎁',
+  'Акция 2+1 работает: добавь ещё два — и снова один в подарок': '2+1 акциясы жұмыс істеп тұр: тағы екеуін қос — тағы біреуі сыйлыққа',
+  '🎁 Акция 2+1 применена: {n} {w} в подарок': '🎁 2+1 акциясы қолданылды: {n} хош иіс сыйлыққа',
+  'Напиши, как к тебе обращаться': 'Атыңды жаз', 'Проверь номер: нужно 10–11 цифр, например +7 700 000 00 00': 'Нөмірді тексер: 10–11 сан керек, мысалы +7 700 000 00 00',
+  'Укажи город доставки': 'Жеткізу қаласын көрсет', 'Спасибо! Заказ отправлен.': 'Рақмет! Тапсырыс жіберілді.',
+  'Открыли WhatsApp с готовым заказом — нажми там «Отправить». Если окно не открылось, напиши нам: +7 700 945 95 95.': 'WhatsApp дайын тапсырыспен ашылды — сонда «Жіберу» батырмасын бас. Терезе ашылмаса, бізге жаз: +7 700 945 95 95.',
+  // сообщения в WhatsApp
+  'Здравствуйте! Хочу заказать парфюм с сайта Aslan Parfum.': 'Сәлеметсіз бе! Aslan Parfum сайтынан парфюм тапсырыс бергім келеді.',
+  'Здравствуйте! Подскажите, пожалуйста, адрес бутика Aslan Parfum в Караганде.': 'Сәлеметсіз бе! Қарағандыдағы Aslan Parfum бутигінің мекенжайын айтып жібересіз бе?',
+  'Здравствуйте! Заказ с сайта Aslan Parfum:': 'Сәлеметсіз бе! Aslan Parfum сайтынан тапсырыс:',
+  ' (🎁 {n} шт. бесплатно по 2+1)': ' (🎁 {n} дана 2+1 бойынша тегін)', 'Сумма: ': 'Сома: ', 'Скидка 2+1: −': '2+1 жеңілдігі: −', 'Итого: ': 'Барлығы: ',
+  'Имя: ': 'Аты: ', 'Телефон: ': 'Телефон: ', 'Город: ': 'Қала: ', 'Адрес: ': 'Мекенжай: ', 'Комментарий: ': 'Түсініктеме: ',
+  // заголовок вкладки
+  'title': 'Aslan Parfum — Қарағандыдағы парфюмерия · 30 мл 15 000 ₸-ден · 2+1 акциясы',
+  'description': 'Естеліктер сыйлайтын парфюм. Әлемдік брендтер желісі бойынша хош иістер, 30 мл 15 000 ₸-ден бастап. Бүкіл прайсқа 2+1 акциясы, Қазақстан бойынша жеткізу тегін. WhatsApp арқылы тапсырыс.'
+};
+// ноты (по словам)
+const KK_NOTES = {
+  'грейпфрут': 'грейпфрут', 'имбирь': 'зімбір', 'амбра': 'амбра', 'лабданум': 'лабданум', 'бергамот': 'бергамот', 'мандарин': 'мандарин',
+  'перец': 'бұрыш', 'ветивер': 'ветивер', 'цитрон': 'цитрон', 'чёрный чай': 'қара шай', 'амброксан': 'амброксан', 'гваяк': 'гваяк',
+  'древесные ноты': 'ағаш ноталары', 'лимон': 'лимон', 'яблоко': 'алма', 'шалфей': 'шалфей', 'бобы тонка': 'тонка бұршағы', 'лаванда': 'лаванда',
+  'ананас': 'ананас', 'берёза': 'қайың', 'мускус': 'мускус', 'розовый перец': 'қызғылт бұрыш', 'мята': 'жалбыз', 'сандал': 'сандал',
+  'розмарин': 'розмарин', 'кардамон': 'кардамон', 'кедр': 'балқарағай', 'морские ноты': 'теңіз ноталары', 'лавр': 'лавр', 'пачули': 'пачули',
+  'ладан': 'ладан', 'апельсин': 'апельсин', 'белый мускус': 'ақ мускус', 'жасмин': 'жасмин', 'зелёное яблоко': 'жасыл алма', 'ваниль': 'ваниль',
+  'розовое дерево': 'раушан ағашы', 'мёд': 'бал', 'бензоин': 'бензоин', 'нероли': 'нероли', 'маракуйя': 'маракуйя', 'пион': 'пион',
+  'ванильная орхидея': 'ванильді орхидея', 'тубероза': 'тубероза', 'роза': 'раушан', 'чёрная смородина': 'қара қарақат', 'кофе': 'кофе',
+  'белые цветы': 'ақ гүлдер', 'груша': 'алмұрт', 'сирень': 'сирень', 'зелёный чай': 'жасыл шай', 'киви': 'киви', 'арбуз': 'қарбыз',
+  'ревень': 'рауғаш', 'вишня': 'шие', 'шафран': 'запыран', 'кожа': 'былғары', 'дымные ноты': 'түтін ноталары', 'личи': 'личи', 'уд': 'уд',
+  'цитрусы': 'цитрустар', 'абрикос': 'өрік', 'малина': 'таңқурай', 'юдзу': 'юдзу', 'табак': 'темекі', 'водоросли': 'балдырлар',
+  'горький миндаль': 'ащы бадам', 'ликёр': 'ликер', 'специи': 'дәмдеуіштер', 'какао': 'какао', 'персик': 'шабдалы', 'ром': 'ром',
+  'чёрная орхидея': 'қара орхидея', 'трюфель': 'трюфель', 'миндаль': 'бадам', 'базилик': 'райхан', 'фиалка': 'шегіргүл', 'иммортель': 'иммортель',
+  'липовый цвет': 'жөке гүлі', 'фундук': 'орман жаңғағы', 'каннабис': 'каннабис', 'мускатный орех': 'мускат жаңғағы', 'фрукты': 'жемістер',
+  'чёрный перец': 'қара бұрыш', 'тёмный шоколад': 'қара шоколад', 'финики': 'құрма', 'корица': 'даршын', 'пралине': 'пралине'
+};
+const i18nKey = s => s.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+const nbsp = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ').replace(/ ₸/g, ' ₸');
+function t(ru, vars) {
+  let s = LANG === 'kk' && KK[ru] != null ? KK[ru] : ru;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+  return s;
+}
+const tNote = n => (LANG === 'kk' && KK_NOTES[n]) || n;
+
 const group = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const money = n => group(n) + ' ₸';
 const moneyPlain = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
@@ -1183,13 +1346,13 @@ function boxEl(p, opt = {}) {
   const faces = [front];
   if (!mini) {
     faces.push(h('div', { class: 'f f--back' },
-      h('span', { class: 'f__cat', text: CAT[p.category].one + ' · 30 мл' }),
+      h('span', { class: 'f__cat', text: t(CAT[p.category].one) + ' · 30 мл' }),
       h('span', { class: 'f__bname', text: p.name }),
       p.notes.length
-        ? [h('span', { class: 'f__nlabel', text: 'Ноты' }), h('span', { class: 'f__notes', text: p.notes.join(' · ') })]
-        : h('span', { class: 'f__notes f__notes--na', text: 'Ноты подскажет консультант в WhatsApp' }),
+        ? [h('span', { class: 'f__nlabel', text: t('Ноты') }), h('span', { class: 'f__notes', text: p.notes.map(tNote).join(' · ') })]
+        : h('span', { class: 'f__notes f__notes--na', text: t('Ноты подскажет консультант в WhatsApp') }),
       h('span', { class: 'f__bprice', text: money(p.price) }),
-      h('button', { class: 'f__take', type: 'button', 'data-add': p.id, tabindex: '-1', text: 'Взять с полки' })
+      h('button', { class: 'f__take', type: 'button', 'data-add': p.id, tabindex: '-1', text: t('Взять с полки') })
     ));
   } else {
     faces.push(h('div', { class: 'f f--back' }));
@@ -1203,7 +1366,7 @@ function boxEl(p, opt = {}) {
   const attrs = { class: 'box3d', style: '--tint:' + TINT[p.category] };
   if (flippable) Object.assign(attrs, {
     'data-flip': '', tabindex: '0', role: 'button', 'aria-pressed': 'false',
-    'aria-label': 'Перевернуть коробку ' + p.name + ' — ноты и подробности'
+    'aria-label': t('Перевернуть коробку {n} — ноты и подробности', { n: p.name })
   });
   else attrs['aria-hidden'] = 'true';
   return h('div', attrs, h('div', { class: 'box3d__body' }, faces));
@@ -1214,10 +1377,10 @@ function cardEl(p, i) {
     h('div', { class: 'card__stage' }, boxEl(p)),
     h('div', { class: 'card__plank', 'aria-hidden': 'true' }),
     h('div', { class: 'tag' },
-      h('p', { class: 'tag__cat', text: CAT[p.category].one + ' · 30 мл' }),
+      h('p', { class: 'tag__cat', text: t(CAT[p.category].one) + ' · 30 мл' }),
       h('h3', { class: 'tag__name', text: p.name }),
       h('span', { class: 'tag__price', text: money(p.price) }),
-      h('button', { class: 'btn-add', type: 'button', 'data-add': p.id, 'aria-label': 'В корзину: ' + p.name }, icon('i-plus'), 'В корзину')
+      h('button', { class: 'btn-add', type: 'button', 'data-add': p.id, 'aria-label': t('В корзину: {n}', { n: p.name }) }, icon('i-plus'), t('В корзину'))
     )
   );
 }
@@ -1339,7 +1502,7 @@ function renderCart() {
   $$('[data-cart-count]').forEach(el => { el.textContent = String(c.count); });
   $$('[data-cart-total]').forEach(el => { el.textContent = c.count ? '· ' + money(c.total) : ''; });
   $$('[data-open-cart]').forEach(el => {
-    if (el.classList.contains('cart-btn')) el.setAttribute('aria-label', 'Открыть корзину, товаров: ' + c.count);
+    if (el.classList.contains('cart-btn')) el.setAttribute('aria-label', t('Открыть корзину, товаров: {n}', { n: c.count }));
   });
   const empty = $('[data-cart-empty]'), filled = $('[data-cart-filled]');
   empty.hidden = c.count > 0;
@@ -1352,25 +1515,25 @@ function renderCart() {
       h('div', {},
         h('p', { class: 'ci__name', text: p.name }),
         h('p', { class: 'ci__meta', text: '30 мл · ' + money(p.price) }),
-        free ? h('p', { class: 'ci__gift', text: '🎁 Бесплатно по 2+1' + (qty > 1 ? ' (' + free + ' шт.)' : '') }) : null
+        free ? h('p', { class: 'ci__gift', text: t('🎁 Бесплатно по 2+1') + (qty > 1 ? t(' ({n} шт.)', { n: free }) : '') }) : null
       ),
       h('div', { class: 'ci__right' },
         h('div', { class: 'qty' },
-          h('button', { type: 'button', 'aria-label': 'Убрать одну штуку: ' + p.name, 'data-qty': '-1', 'data-id': p.id, text: '−' }),
-          h('span', { text: String(qty), 'aria-label': 'Количество' }),
-          h('button', { type: 'button', 'aria-label': 'Добавить ещё одну: ' + p.name, 'data-qty': '1', 'data-id': p.id, text: '+' })
+          h('button', { type: 'button', 'aria-label': t('Убрать одну штуку: {n}', { n: p.name }), 'data-qty': '-1', 'data-id': p.id, text: '−' }),
+          h('span', { text: String(qty), 'aria-label': t('Количество') }),
+          h('button', { type: 'button', 'aria-label': t('Добавить ещё одну: {n}', { n: p.name }), 'data-qty': '1', 'data-id': p.id, text: '+' })
         ),
         h('span', { class: 'ci__sum', text: money(paid * p.price) }),
-        h('button', { class: 'ci__del', type: 'button', 'data-del': p.id, text: 'Удалить' })
+        h('button', { class: 'ci__del', type: 'button', 'data-del': p.id, text: t('Удалить') })
       )
     );
   }));
   const rest = c.count % 3;
   let hint = '';
-  if (c.count === 1) hint = 'Добавь ещё два аромата — третий будет в подарок 🎁';
-  else if (rest === 2) hint = 'Добавь ещё один аромат — он будет в подарок 🎁';
-  else if (rest === 1) hint = 'Акция 2+1 работает: добавь ещё два — и снова один в подарок';
-  else if (c.count >= 3) hint = '🎁 Акция 2+1 применена: ' + (c.count / 3) + ' ' + plural(c.count / 3, 'аромат', 'аромата', 'ароматов') + ' в подарок';
+  if (c.count === 1) hint = t('Добавь ещё два аромата — третий будет в подарок 🎁');
+  else if (rest === 2) hint = t('Добавь ещё один аромат — он будет в подарок 🎁');
+  else if (rest === 1) hint = t('Акция 2+1 работает: добавь ещё два — и снова один в подарок');
+  else if (c.count >= 3) hint = t('🎁 Акция 2+1 применена: {n} {w} в подарок', { n: c.count / 3, w: plural(c.count / 3, 'аромат', 'аромата', 'ароматов') });
   $('[data-cart-hint]').textContent = hint;
   $('[data-sum-sub]').textContent = money(c.subtotal);
   $('[data-sum-disc]').textContent = c.discount ? '−' + money(c.discount) : money(0);
@@ -1397,16 +1560,16 @@ function buildOrder(form) {
   };
 }
 function orderText(o) {
-  const L = ['Здравствуйте! Заказ с сайта Aslan Parfum:', ''];
+  const L = [t('Здравствуйте! Заказ с сайта Aslan Parfum:'), ''];
   o.items.forEach((it, i) => {
-    L.push(`${i + 1}. ${it.name} (30 мл) × ${it.qty} — ${moneyPlain(it.price * it.qty)}` + (it.free ? ` (🎁 ${it.free} шт. бесплатно по 2+1)` : ''));
+    L.push(`${i + 1}. ${it.name} (30 мл) × ${it.qty} — ${moneyPlain(it.price * it.qty)}` + (it.free ? t(' (🎁 {n} шт. бесплатно по 2+1)', { n: it.free }) : ''));
   });
-  L.push('', 'Сумма: ' + moneyPlain(o.subtotal));
-  if (o.discount) L.push('Скидка 2+1: −' + moneyPlain(o.discount));
-  L.push('Итого: ' + moneyPlain(o.total), '');
-  L.push('Имя: ' + o.customer.name, 'Телефон: ' + o.customer.phone, 'Город: ' + o.customer.city);
-  if (o.customer.address) L.push('Адрес: ' + o.customer.address);
-  if (o.customer.comment) L.push('Комментарий: ' + o.customer.comment);
+  L.push('', t('Сумма: ') + moneyPlain(o.subtotal));
+  if (o.discount) L.push(t('Скидка 2+1: −') + moneyPlain(o.discount));
+  L.push(t('Итого: ') + moneyPlain(o.total), '');
+  L.push(t('Имя: ') + o.customer.name, t('Телефон: ') + o.customer.phone, t('Город: ') + o.customer.city);
+  if (o.customer.address) L.push(t('Адрес: ') + o.customer.address);
+  if (o.customer.comment) L.push(t('Комментарий: ') + o.customer.comment);
   return L.join('\n');
 }
 /* Сейчас заказ уходит в WhatsApp. Позже здесь можно отправлять order в базу данных
@@ -1420,9 +1583,9 @@ function validate(form) {
   const name = form.name.value.trim();
   const phoneDigits = form.phone.value.replace(/\D/g, '');
   const city = form.city.value.trim();
-  if (name.length < 2) errs.name = 'Напиши, как к тебе обращаться';
-  if (phoneDigits.length < 10 || phoneDigits.length > 12) errs.phone = 'Проверь номер: нужно 10–11 цифр, например +7 700 000 00 00';
-  if (city.length < 2) errs.city = 'Укажи город доставки';
+  if (name.length < 2) errs.name = t('Напиши, как к тебе обращаться');
+  if (phoneDigits.length < 10 || phoneDigits.length > 12) errs.phone = t('Проверь номер: нужно 10–11 цифр, например +7 700 000 00 00');
+  if (city.length < 2) errs.city = t('Укажи город доставки');
   ['name', 'phone', 'city'].forEach(k => {
     form[k].setAttribute('aria-invalid', errs[k] ? 'true' : 'false');
     $('[data-err="' + k + '"]', form).textContent = errs[k] || '';
@@ -1480,7 +1643,7 @@ function renderTabs() {
   const defs = [['all', 'Все', PRODUCTS.length], ['m', 'Мужские'], ['f', 'Женские'], ['u', 'Универсальные'], ['s', 'Фирменные']];
   tabs.replaceChildren(...defs.map(([key, label, n]) => {
     const count = n != null ? n : PRODUCTS.filter(p => p.category === key).length;
-    return h('button', { class: 'tab', type: 'button', 'data-cat': key, 'aria-pressed': String(catState.cat === key) }, label, h('small', { text: String(count) }));
+    return h('button', { class: 'tab', type: 'button', 'data-cat': key, 'aria-pressed': String(catState.cat === key) }, t(label), h('small', { text: String(count) }));
   }));
 }
 function renderCatalog(reset = true) {
@@ -1492,8 +1655,8 @@ function renderCatalog(reset = true) {
   if (!list.length) {
     const q = catState.q.trim();
     grid.replaceChildren(h('div', { class: 'cat__empty' },
-      h('p', { text: q ? 'Не нашли «' + q + '». Напиши нам — подскажем похожий аромат.' : 'В этой категории пока пусто.' }),
-      h('a', { class: 'btn btn--primary', href: waLink('Здравствуйте! Ищу аромат «' + q + '» — есть у вас?'), target: '_blank', rel: 'noopener' }, 'Спросить в WhatsApp')
+      h('p', { text: q ? t('Не нашли «{q}». Напиши нам — подскажем похожий аромат.', { q }) : t('В этой категории пока пусто.') }),
+      h('a', { class: 'btn btn--primary', href: waLink(t('Здравствуйте! Ищу аромат «{q}» — есть у вас?', { q })), target: '_blank', rel: 'noopener' }, t('Спросить в WhatsApp'))
     ));
   } else {
     const frag = document.createDocumentFragment();
@@ -1505,8 +1668,8 @@ function renderCatalog(reset = true) {
   const more = $('[data-more]');
   const left = list.length - to;
   more.hidden = left <= 0;
-  more.textContent = 'Показать ещё ' + Math.min(left, pageSize()) + ' · осталось ' + left;
-  $('[data-count]').textContent = list.length ? 'Показано ' + to + ' из ' + list.length : '';
+  more.textContent = t('Показать ещё {a} · осталось {b}', { a: Math.min(left, pageSize()), b: left });
+  $('[data-count]').textContent = list.length ? t('Показано {a} из {b}', { a: to, b: list.length }) : '';
 }
 
 /* =============================================================
@@ -1519,9 +1682,9 @@ function renderShelf() {
 }
 let shelfPinned = false;
 function hintText() {
-  if (shelfPinned) return 'Листай вниз — полка поедет · Наведи, чтобы перевернуть';
-  if (HOVER.matches) return 'Листай → · Наведи, чтобы перевернуть';
-  return 'Свайпай · Нажми на коробку, чтобы перевернуть';
+  if (shelfPinned) return t('Листай вниз — полка поедет · Наведи, чтобы перевернуть');
+  if (HOVER.matches) return t('Листай → · Наведи, чтобы перевернуть');
+  return t('Свайпай · Нажми на коробку, чтобы перевернуть');
 }
 let hintGone = false;
 function hideHint() {
@@ -1652,7 +1815,7 @@ function renderPromoBoxes() {
     const p = PRODUCTS.find(x => x.name === name);
     const b = boxEl(p, { mini: true, flippable: false });
     if (i === 2) b.classList.add('is-gift');
-    nodes.push(h('div', { class: 'pb' + (i === 2 ? ' pb--gift' : ''), 'data-pull': '', style: '--i:' + i }, b, h('span', { class: 'pb__lbl', text: lbl })));
+    nodes.push(h('div', { class: 'pb' + (i === 2 ? ' pb--gift' : ''), 'data-pull': '', style: '--i:' + i }, b, h('span', { class: 'pb__lbl', text: t(lbl) })));
   });
   wrap.replaceChildren(...nodes);
 }
@@ -1693,31 +1856,31 @@ function renderQuiz() {
   const prog = h('div', { class: 'qz__prog', 'aria-hidden': 'true' }, QUIZ.map((_, i) => h('i', { class: i <= quiz.step ? 'on' : '' })));
   box.replaceChildren(...[
     h('div', { class: 'qz__top' },
-      h('span', { class: 'qz__step', text: 'Вопрос ' + (quiz.step + 1) + ' из ' + QUIZ.length }),
+      h('span', { class: 'qz__step', text: t('Вопрос {a} из {b}', { a: quiz.step + 1, b: QUIZ.length }) }),
       prog
     ),
-    h('h3', { class: 'qz__q', text: Q.q, tabindex: '-1' }),
-    h('div', { class: 'qz__opts' }, Q.opts.map(([v, t, sub]) =>
-      h('button', { class: 'qz__opt' + (quiz.ans[Q.key] === v ? ' is-on' : ''), type: 'button', 'data-qv': v }, h('b', { text: t }), h('span', { text: sub }))
+    h('h3', { class: 'qz__q', text: t(Q.q), tabindex: '-1' }),
+    h('div', { class: 'qz__opts' }, Q.opts.map(([v, tt, sub]) =>
+      h('button', { class: 'qz__opt' + (quiz.ans[Q.key] === v ? ' is-on' : ''), type: 'button', 'data-qv': v }, h('b', { text: t(tt) }), h('span', { text: t(sub) }))
     )),
-    quiz.step > 0 ? h('div', { style: 'margin-top:14px' }, h('button', { class: 'qz__back', type: 'button', 'data-qback': '' , text: '← Назад к прошлому вопросу' })) : null
+    quiz.step > 0 ? h('div', { style: 'margin-top:14px' }, h('button', { class: 'qz__back', type: 'button', 'data-qback': '', text: t('← Назад к прошлому вопросу') })) : null
   ].filter(Boolean));
 }
 function renderQuizResult(box) {
   const res = quizResults(quiz.ans);
   const names = res.map(p => p.name);
-  const labels = QUIZ.map(Q => (Q.opts.find(o => o[0] === quiz.ans[Q.key]) || [])[1]).filter(Boolean).join(' · ');
+  const labels = QUIZ.map(Q => (Q.opts.find(o => o[0] === quiz.ans[Q.key]) || [])[1]).filter(Boolean).map(s => t(s)).join(' · ');
   const res3 = h('div', { class: 'qz__res' }, res.map((p, i) => cardEl(p, i)));
   box.replaceChildren(
-    h('div', { class: 'qz__top' }, h('span', { class: 'qz__step', text: 'Готово!' }), h('div', { class: 'qz__prog', 'aria-hidden': 'true' }, QUIZ.map(() => h('i', { class: 'on' })))),
-    h('h3', { class: 'qz__q', text: 'Тебе подойдут эти три', tabindex: '-1' }),
-    h('p', { class: 'qz__why', text: 'Твой выбор: ' + labels }),
+    h('div', { class: 'qz__top' }, h('span', { class: 'qz__step', text: t('Готово!') }), h('div', { class: 'qz__prog', 'aria-hidden': 'true' }, QUIZ.map(() => h('i', { class: 'on' })))),
+    h('h3', { class: 'qz__q', text: t('Тебе подойдут эти три'), tabindex: '-1' }),
+    h('p', { class: 'qz__why', text: t('Твой выбор: {l}', { l: labels }) }),
     res3,
     h('div', { class: 'qz__actions' },
-      h('button', { class: 'btn btn--primary', type: 'button', 'data-qall': '' }, icon('i-gift'), 'Все 3 в корзину · один в подарок'),
-      h('a', { class: 'btn btn--wa', href: waLink('Здравствуйте! Прошёл подбор на сайте (' + labels + '). Мне подошли: ' + names.join(', ') + '. Подскажите, что из этого лучше выбрать?'), target: '_blank', rel: 'noopener' },
-        h('span', { class: 'wa-dot' }, icon('i-wa')), 'Спросить в WhatsApp'),
-      h('button', { class: 'btn btn--ghost', type: 'button', 'data-qreset': '' }, 'Пройти заново')
+      h('button', { class: 'btn btn--primary', type: 'button', 'data-qall': '' }, icon('i-gift'), t('Все 3 в корзину · один в подарок')),
+      h('a', { class: 'btn btn--wa', href: waLink(t('Здравствуйте! Прошёл подбор на сайте ({l}). Мне подошли: {n}. Подскажите, что из этого лучше выбрать?', { l: labels, n: names.join(', ') })), target: '_blank', rel: 'noopener' },
+        h('span', { class: 'wa-dot' }, icon('i-wa')), t('Спросить в WhatsApp')),
+      h('button', { class: 'btn btn--ghost', type: 'button', 'data-qreset': '' }, t('Пройти заново'))
     )
   );
   observeReveal(box);
@@ -1745,8 +1908,8 @@ function prepLines() {
    ============================================================= */
 function bindEvents() {
   document.addEventListener('click', e => {
-    const t = e.target;
-    const add = t.closest('[data-add]');
+    const tg = e.target;
+    const add = tg.closest('[data-add]');
     if (add) {
       e.preventDefault();
       const card = add.closest('.card');
@@ -1755,35 +1918,36 @@ function bindEvents() {
       hideHint();
       if (add.classList.contains('btn-add')) {
         add.classList.add('is-added');
-        add.replaceChildren(icon('i-check'), 'Добавлено');
+        add.replaceChildren(icon('i-check'), t('Добавлено'));
         clearTimeout(add._t);
-        add._t = setTimeout(() => { add.classList.remove('is-added'); add.replaceChildren(icon('i-plus'), 'В корзину'); }, 1400);
+        add._t = setTimeout(() => { add.classList.remove('is-added'); add.replaceChildren(icon('i-plus'), t('В корзину')); }, 1400);
       }
       return;
     }
-    const box = t.closest('.box3d[data-flip]');
+    const box = tg.closest('.box3d[data-flip]');
     if (box && !HOVER.matches) { setFlip(box, !box.classList.contains('is-flipped')); hideHint(); return; }
 
-    if (t.closest('[data-open-cart]')) { openCart(); return; }
-    if (t.closest('[data-close-cart]')) { closeCart(); return; }
-    if (t.closest('[data-open-menu]')) { openMenu(); return; }
-    if (t.closest('[data-close-menu]')) { closeMenu(false); return; }
+    if (tg.closest('[data-lang-toggle]')) { setLang(LANG === 'kk' ? 'ru' : 'kk'); return; }
+    if (tg.closest('[data-open-cart]')) { openCart(); return; }
+    if (tg.closest('[data-close-cart]')) { closeCart(); return; }
+    if (tg.closest('[data-open-menu]')) { openMenu(); return; }
+    if (tg.closest('[data-close-menu]')) { closeMenu(false); return; }
 
-    const qb = t.closest('[data-qty]');
+    const qb = tg.closest('[data-qty]');
     if (qb) { const id = qb.dataset.id; setQty(id, (cart[id] || 0) + Number(qb.dataset.qty)); return; }
-    const del = t.closest('[data-del]');
+    const del = tg.closest('[data-del]');
     if (del) { setQty(del.dataset.del, 0); return; }
 
-    const tab = t.closest('[data-cat]');
+    const tab = tg.closest('[data-cat]');
     if (tab) {
       catState.cat = tab.dataset.cat;
       $$('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b === tab)));
       renderCatalog(true);
       return;
     }
-    if (t.closest('[data-more]')) { renderCatalog(false); return; }
+    if (tg.closest('[data-more]')) { renderCatalog(false); return; }
 
-    const qv = t.closest('[data-qv]');
+    const qv = tg.closest('[data-qv]');
     if (qv) {
       quiz.ans[QUIZ[quiz.step].key] = qv.dataset.qv;
       quiz.step++;
@@ -1792,9 +1956,9 @@ function bindEvents() {
       if (quiz.step >= QUIZ.length) $('#quiz').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
       return;
     }
-    if (t.closest('[data-qback]')) { quiz.step = Math.max(0, quiz.step - 1); renderQuiz(); return; }
-    if (t.closest('[data-qreset]')) { quiz.step = 0; quiz.ans = {}; renderQuiz(); return; }
-    if (t.closest('[data-qall]')) {
+    if (tg.closest('[data-qback]')) { quiz.step = Math.max(0, quiz.step - 1); renderQuiz(); return; }
+    if (tg.closest('[data-qreset]')) { quiz.step = 0; quiz.ans = {}; renderQuiz(); return; }
+    if (tg.closest('[data-qall]')) {
       const res = quizResults(quiz.ans);
       const boxes = $$('[data-quiz] .card .box3d');
       res.forEach((p, i) => setTimeout(() => addToCart(p.id, boxes[i]), i * 180));
@@ -1832,12 +1996,12 @@ function bindEvents() {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const ok = $('[data-order-ok]');
-    if (form.website.value) { ok.textContent = 'Спасибо! Заказ отправлен.'; return; } // бот
+    if (form.website.value) { ok.textContent = t('Спасибо! Заказ отправлен.'); return; } // бот
     if (!calcCart().count) return;
     if (!validate(form)) return;
     const order = buildOrder(form);
     sendOrder(order).then(() => {
-      ok.textContent = 'Открыли WhatsApp с готовым заказом — нажми там «Отправить». Если окно не открылось, напиши нам: +7 700 945 95 95.';
+      ok.textContent = t('Открыли WhatsApp с готовым заказом — нажми там «Отправить». Если окно не открылось, напиши нам: +7 700 945 95 95.');
     });
   });
   ['name', 'phone', 'city'].forEach(k => form[k].addEventListener('input', () => {
@@ -1853,15 +2017,85 @@ function bindEvents() {
 }
 
 /* =============================================================
+   ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА
+   ============================================================= */
+const WA_TEXT = {
+  hello: 'Здравствуйте! Хочу заказать парфюм с сайта Aslan Parfum.',
+  route: 'Здравствуйте! Подскажите, пожалуйста, адрес бутика Aslan Parfum в Караганде.'
+};
+function setWaLinks() {
+  $$('[data-wa]').forEach(a => { a.href = waLink(t(WA_TEXT[a.dataset.wa] || WA_TEXT.hello)); });
+}
+const ORIG_TEXT = new WeakMap();   // текстовый узел → исходный русский текст
+const ORIG_ATTR = new WeakMap();   // элемент → { атрибут: русский текст }
+const I18N_ATTRS = ['placeholder', 'aria-label'];
+const RU_TITLE = document.title;
+const RU_DESC = ($('meta[name="description"]') || {}).content || '';
+function swapText(ru) {
+  const k = i18nKey(ru);
+  if (LANG !== 'kk' || KK[k] == null) return ru;
+  const lead = ru.match(/^\s*/)[0], trail = ru.match(/\s*$/)[0];
+  return lead + nbsp(KK[k]) + trail;
+}
+function applyStatic() {
+  const skip = 'script,style,noscript,svg,[data-lang-toggle]';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (n.parentElement && n.parentElement.closest(skip)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    let ru = ORIG_TEXT.get(n);
+    if (ru == null) {
+      if (LANG !== 'kk' || KK[i18nKey(n.nodeValue)] == null) continue;
+      ru = n.nodeValue; ORIG_TEXT.set(n, ru);
+    }
+    const v = swapText(ru);
+    if (n.nodeValue !== v) n.nodeValue = v;
+  }
+  $$('[placeholder],[aria-label]').forEach(el => {
+    if (el.closest('[data-lang-toggle]')) return;
+    let o = ORIG_ATTR.get(el);
+    I18N_ATTRS.forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      if (!o || o[a] == null) {
+        if (LANG !== 'kk' || KK[i18nKey(el.getAttribute(a))] == null) return;
+        if (!o) { o = {}; ORIG_ATTR.set(el, o); }
+        o[a] = el.getAttribute(a);
+      }
+      el.setAttribute(a, swapText(o[a]));
+    });
+  });
+  document.documentElement.lang = LANG === 'kk' ? 'kk' : 'ru';
+  document.title = LANG === 'kk' ? KK.title : RU_TITLE;
+  const md = $('meta[name="description"]'); if (md) md.content = LANG === 'kk' ? KK.description : RU_DESC;
+  $$('[data-lang-toggle]').forEach(b => {
+    const toKk = LANG !== 'kk';
+    const long = b.dataset.langToggle === 'long';
+    b.textContent = toKk ? (long ? 'Қазақ тілінде' : 'ҚАЗ') : (long ? 'На русском' : 'РУС');
+    b.setAttribute('lang', toKk ? 'kk' : 'ru');
+    b.setAttribute('aria-label', toKk ? 'Қазақ тіліне ауысу' : 'Переключить на русский');
+  });
+}
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* приватный режим */ }
+  // заново рисуем всё, что строится из JS
+  renderShelf(); renderTabs(); renderCatalog(true); renderPromoBoxes(); renderQuiz(); renderCart();
+  $('[data-hint-text]').textContent = hintText();
+  ['name', 'phone', 'city'].forEach(k => { const e = $('[data-err="' + k + '"]'); if (e) e.textContent = ''; });
+  const ok = $('[data-order-ok]'); if (ok) ok.textContent = '';
+  setWaLinks();
+  applyStatic();
+  observeReveal(document);
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+
+/* =============================================================
    СТАРТ
    ============================================================= */
 function init() {
   // ссылки WhatsApp с готовым текстом
-  const WA_TEXT = {
-    hello: 'Здравствуйте! Хочу заказать парфюм с сайта Aslan Parfum.',
-    route: 'Здравствуйте! Подскажите, пожалуйста, адрес бутика Aslan Parfum в Караганде.'
-  };
-  $$('[data-wa]').forEach(a => { a.href = waLink(WA_TEXT[a.dataset.wa] || WA_TEXT.hello); });
+  setWaLinks();
   $$('[data-wb]').forEach(a => { a.href = WB_URL; });
 
   const emptyBox = $('[data-empty-box]');
@@ -1879,9 +2113,28 @@ function init() {
   initShelfPin();
   initWallMotion();
   observeReveal(document);
+  applyStatic();
   // hero проявляется сразу
   requestAnimationFrame(() => { const t = $('.hero__title'); if (t) t.classList.add('in'); });
+
+  // якорные ссылки: плавно к разделу, но без #хвоста в адресе,
+  // чтобы при повторном открытии/обновлении сайт не улетал вниз
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id === 'top' || !id ? document.body : document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    const go = () => {
+      if (target === document.body) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      else target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    };
+    // меню закрывается в том же клике — даём ему снять блокировку скролла
+    if (document.documentElement.classList.contains('menu-open')) setTimeout(go, 30); else go();
+  });
 }
+window.addEventListener('pageshow', e => { if (!e.persisted) window.scrollTo(0, 0); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 })();
