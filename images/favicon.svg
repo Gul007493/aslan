@@ -1,28 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- ВРЕМЕННЫЙ favicon (лев в круге) — заменить, когда придёт логотип клиента -->
+  <!-- Лев по мотивам логотипа клиента. Заменить на исходник, когда пришлют -->
   <circle cx="50" cy="50" r="50" fill="#0F1C5C"/>
-  <g transform="translate(13 13) scale(.74)">
-    <g fill="#fff">
-      <ellipse cx="50" cy="19" rx="8.5" ry="13"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(30 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(60 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(90 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(120 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(150 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(180 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(210 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(240 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(270 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(300 50 50)"/>
-      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(330 50 50)"/>
+  <g transform="translate(14 13) scale(.72)">
+    <path fill="#fff" d="M50 4Q56.4 4.5 61 9Q58.4 13.1 58 18Q64.9 12.1 74 12Q70.8 16.5 70 22Q78 19.1 86 22Q81.4 25.7 79 31Q87.6 31.3 94 37Q88.8 38.9 85 43Q92.7 47 96 55Q90.8 54.8 86 57Q91.7 63.4 92 72Q86.4 69.1 80 69Q84.6 77 83 86Q77.3 80.9 70 79Q71.9 87.4 68 95Q65.1 89.5 60 86Q56 94 50 99Q44 94 40 86Q34.9 89.5 32 95Q28.1 87.4 30 79Q22.7 80.9 17 86Q15.4 77 20 69Q13.6 69.1 8 72Q8.3 63.4 14 57Q9.2 54.8 4 55Q7.3 47 15 43Q11.2 38.9 6 37Q12.4 31.3 21 31Q18.6 25.7 14 22Q22 19.1 30 22Q29.2 16.5 26 12Q35.1 12.1 42 18Q41.6 13.1 39 9Q43.6 4.5 50 4Z"/>
+    <path fill="none" stroke="#0F1C5C" stroke-width="2.4" stroke-linecap="round" d="M58 18Q58.4 25.2 54.6 36.1M42 18Q41.6 25.2 45.4 36.1M70 22Q68 28.4 61.6 38.4M30 22Q32 28.4 38.4 38.4M79 31Q75.2 35.6 66.8 43.7M21 31Q24.8 35.6 33.2 43.7M85 43Q80 45.2 70.3 50.6M15 43Q20 45.2 29.7 50.6M86 57Q80.8 56.4 70.9 58.7M14 57Q19.2 56.4 29.1 58.7M80 69Q76 66 67.4 65.7M20 69Q24 66 32.6 65.7M70 79Q68 74 61.6 71.5M30 79Q32 74 38.4 71.5"/>
+    <path fill="#fff" stroke="#0F1C5C" stroke-width="2.6" stroke-linejoin="round" d="M50 24Q60 25 64 32L68 49Q67 62 62 70L50 82L38 70Q33 62 32 49L36 32Q40 25 50 24Z"/>
+    <path fill="#0F1C5C" d="M35.5 45L46 44L42.5 49.5ZM64.5 45L54 44L57.5 49.5ZM43 57H57L50 65Z"/>
+    <path fill="none" stroke="#0F1C5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M43 30L47 40M57 30L53 40M50 28V37M34 39Q40 36 46 39M66 39Q60 36 54 39M47 47L45 57M53 47L55 57M50 65V68.5M50 68.5Q47 72 42.5 70.5M50 68.5Q53 72 57.5 70.5M34 57L40.5 65.5M66 57L59.5 65.5"/>
     </g>
-    <circle cx="35.5" cy="34" r="6.5" fill="#fff" stroke="#0F1C5C" stroke-width="2.6"/>
-    <circle cx="64.5" cy="34" r="6.5" fill="#fff" stroke="#0F1C5C" stroke-width="2.6"/>
-    <circle cx="50" cy="52" r="21.5" fill="#fff" stroke="#0F1C5C" stroke-width="3"/>
-    <g fill="none" stroke="#0F1C5C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M38.5 47.5q4-3.6 8 0M53.5 47.5q4-3.6 8 0"/>
-      <path d="M50 60.5v4.5M50 65q-4 4.2-8.6 1.6M50 65q4 4.2 8.6 1.6"/>
-    </g>
-    <path d="M44.6 54.2h10.8l-5.4 6.3z" fill="#0F1C5C"/>
-  </g>
 </svg>
