@@ -34,6 +34,7 @@
   document.documentElement.classList.add('js');
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('hov');
   // сайт всегда открывается с первого экрана: не восстанавливаем старый скролл и не прыгаем по #якорю из адреса
+  try { if (localStorage.getItem('aslan_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 </script>
@@ -543,6 +544,58 @@ html.cart-open .drawer{transform:none;visibility:visible;transition-delay:0s}
 .order__ok:empty{display:none}
 .cart-wb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;min-height:56px;text-align:center}
 
+/* ============================================================
+   ТЁМНАЯ ТЕМА: html[data-theme="dark"]
+   Фон — графитово-чёрный (не #000: на OLED без шлейфа), текст и акцентные кнопки — серебро.
+   Коробки, полка, футер остаются тёмно-синими; акция 2+1 — серебряная «фольга».
+   ============================================================ */
+html[data-theme="dark"]{
+  --bg:#0B0B0E;--paper:#16161B;--ink:#ECEDF0;--muted:#A7A9B2;--line:rgba(201,206,216,.16);--line-hi:rgba(201,206,216,.3);
+  color-scheme:dark
+}
+html[data-theme="dark"] :focus-visible{outline-color:var(--ink)}
+/* поверхности */
+html[data-theme="dark"] :is(.btn--ghost,.btn--wa,.cart-btn,.lang-btn,.theme-btn,.badge,.tag,.perks__list li,.tab,.search,.cat__empty,.nojs,.quiz__card,.steps li,.info--light,.wbcard,.ct__list,.mbar__wa,.drawer__head,.x,.qty,.cart-hint,.order__ok,.cart-wb,.fld input,.fld textarea){background-color:var(--paper)}
+html[data-theme="dark"] :is(.btn--ghost,.btn--wa,.mbar__wa,.fld input,.fld textarea,.cat__empty,.cart-hint){border-color:var(--line-hi)}
+/* текст, который был тёмно-синим */
+html[data-theme="dark"] :is(.btn--ghost,.btn--wa,.lang-btn,.theme-btn,.hero__sub b,.wb-link,.tag,.tag__name,.perks__list .ic,.search input,.qz__back,.steps__n,.info--light,.info--light .ic,.how__wb a,.wbcard__off,.mbar__wa,.fld input,.fld textarea){color:var(--ink)}
+html[data-theme="dark"] .rev__who,html[data-theme="dark"] .sum__total{color:var(--ink)!important}
+html[data-theme="dark"] :is(.btn--ghost,.btn--wa,.cart-btn,.lang-btn,.theme-btn,.tab,.qz__opt,.x):hover,
+html[data-theme="dark"] .search:focus-within,html[data-theme="dark"] :is(.fld input,.fld textarea):focus{border-color:var(--ink)}
+/* акцентные кнопки: серебро + тёмно-синий текст */
+html[data-theme="dark"] :is(.btn--primary,.btn--order,.btn-add,.tab[aria-pressed="true"],.qz__opt.is-on,.menu-btn,.mbar__cart){background:#E9ECF2;color:var(--navy);border-color:#E9ECF2;box-shadow:none}
+html[data-theme="dark"] :is(.btn--primary,.btn--order,.btn-add,.menu-btn,.mbar__cart):hover{background:#fff}
+html[data-theme="dark"] .btn-add.is-added{background:#C9CED8}
+html[data-theme="dark"] .qz__opt.is-on span{color:#4A5375}
+html[data-theme="dark"] .qz__prog i.on{background:var(--ink)}
+html[data-theme="dark"] .cart-count{background:#E9ECF2;color:var(--navy)}
+html[data-theme="dark"] .mbar__cart .cart-count{background:var(--navy);color:#fff}
+html[data-theme="dark"] .badge--promo,html[data-theme="dark"] .perks__list li:last-child,html[data-theme="dark"] .info:not(.info--light),html[data-theme="dark"] .ct__main{background:#16226A;border:1px solid var(--line-hi)}
+/* шапка, панель, градиенты */
+html[data-theme="dark"] .hdr,html[data-theme="dark"] .mbar{background:rgba(11,11,14,.94)}
+html[data-theme="dark"] .hdr.is-scrolled{box-shadow:0 10px 30px -20px rgba(0,0,0,.8)}
+html[data-theme="dark"] .hero__wall::before{background:linear-gradient(90deg,var(--bg) 0%,rgba(11,11,14,0))}
+html[data-theme="dark"] .quiz{background:linear-gradient(180deg,var(--bg) 0%,#121216 100%)}
+html[data-theme="dark"] .shelf{border-block:1px solid var(--line)}
+html[data-theme="dark"] .ftr{background:#070709;border-top:1px solid var(--line)}
+html[data-theme="dark"] .sort select{background-color:var(--paper);color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23E9ECF2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .rev__card{background:rgba(255,255,255,.04);border-color:rgba(201,206,216,.25)}
+html[data-theme="dark"] .rev__ph{border-color:var(--line-hi);color:var(--muted)}
+html[data-theme="dark"] .fld__err{color:#FF9B8F}
+html[data-theme="dark"] .fld input[aria-invalid="true"]{border-color:#FF9B8F}
+html[data-theme="dark"] .card__plank,html[data-theme="dark"] .wall__row::after{background:linear-gradient(180deg,#D5DAE3 0%,#8E97AB 55%,#5B647D 100%);box-shadow:0 14px 18px -14px rgba(0,0,0,.9)}
+html[data-theme="dark"] .box3d::after{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+/* акция остаётся светлой «фольгой» — текст внутри тёмно-синий */
+html[data-theme="dark"] .promo{color:var(--navy)}
+html[data-theme="dark"] .promo .btn--primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+html[data-theme="dark"] .promo .eyebrow{color:#4A5375}
+html[data-theme="dark"] .promo .promo__ex s{color:#4A5375}
+
+/* кнопка темы */
+.theme-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);place-items:center;cursor:pointer;padding:0;transition:border-color .25s}
+.theme-btn:hover{border-color:var(--navy)}
+.theme-btn .ic{width:19px;height:19px}
+@media(min-width:640px){.theme-btn{display:inline-grid}}
 /* ---------- появление: «выдвигается с полки» + строки-этикетки ---------- */
 html.js [data-lines] .ln{opacity:0;transform:translateX(-.32em);transition:opacity .8s ease,transform 1s var(--ease);transition-delay:calc(var(--i,0) * 120ms)}
 html.js [data-lines].in .ln{opacity:1;transform:none}
@@ -571,6 +624,8 @@ html.js [data-pull].in{opacity:1;transform:none}
     <path fill="var(--lion-bg,#0F1C5C)" d="M35.5 45L46 44L42.5 49.5ZM64.5 45L54 44L57.5 49.5ZM43 57H57L50 65Z"/>
     <path fill="none" stroke="var(--lion-bg,#0F1C5C)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M43 30L47 40M57 30L53 40M50 28V37M34 39Q40 36 46 39M66 39Q60 36 54 39M47 47L45 57M53 47L55 57M50 65V68.5M50 68.5Q47 72 42.5 70.5M50 68.5Q53 72 57.5 70.5M34 57L40.5 65.5M66 57L59.5 65.5"/>
   </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.8a3 3 0 0 1 6 0V10"/></g></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
@@ -604,6 +659,7 @@ html.js [data-pull].in{opacity:1;transform:none}
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="hdr__act">
+      <button class="theme-btn" type="button" data-theme-toggle="icon" aria-label="Включить тёмную тему"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button class="lang-btn" type="button" data-lang-toggle="short" lang="kk" aria-label="Қазақ тіліне ауысу">ҚАЗ</button>
       <button class="cart-btn" type="button" data-open-cart data-fly-target aria-label="Открыть корзину">
         <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
@@ -639,6 +695,7 @@ html.js [data-pull].in{opacity:1;transform:none}
     <a class="btn btn--light" href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>Заказать в WhatsApp</a>
     <a class="btn btn--wb" href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb>Открыть на Wildberries</a>
     <button class="btn btn--light btn--lang" type="button" data-lang-toggle="long" lang="kk">Қазақ тілінде</button>
+    <button class="btn btn--light btn--lang" type="button" data-theme-toggle="long">Тёмная тема</button>
   </div>
   <p class="menu__meta">Каждый день 10:00–20:00 · Доставка по Казахстану бесплатно</p>
 </div>
@@ -1160,6 +1217,7 @@ const KK = {
   'Borz и др.': 'Borz және т.б.', '4 вопроса': '4 сұрақ', 'Акция 2+1': '2+1 акциясы', 'Заказать в WhatsApp': 'WhatsApp-та тапсырыс беру',
   'Открыть на Wildberries': 'Wildberries-те ашу',
   'Каждый день 10:00–20:00 · Доставка по Казахстану бесплатно': 'Күн сайын 10:00–20:00 · Қазақстан бойынша жеткізу тегін',
+  'Тёмная тема': 'Қараңғы режим', 'Светлая тема': 'Жарық режим', 'Включить тёмную тему': 'Қараңғы режимді қосу', 'Включить светлую тему': 'Жарық режимді қосу',
   'Разделы сайта': 'Сайт бөлімдері', 'Перейти к каталогу': 'Каталогқа өту', 'Aslan Parfum — наверх': 'Aslan Parfum — жоғарыға', 'Открыть корзину': 'Себетті ашу',
   // hero
   'Aslan Parfum · магазин парфюма в Караганде': 'Aslan Parfum · Қарағандыдағы парфюм дүкені',
@@ -1931,6 +1989,7 @@ function bindEvents() {
     if (box && !HOVER.matches) { setFlip(box, !box.classList.contains('is-flipped')); hideHint(); return; }
 
     if (tg.closest('[data-lang-toggle]')) { setLang(LANG === 'kk' ? 'ru' : 'kk'); return; }
+    if (tg.closest('[data-theme-toggle]')) { setTheme(!isDark()); return; }
     if (tg.closest('[data-open-cart]')) { openCart(); return; }
     if (tg.closest('[data-close-cart]')) { closeCart(); return; }
     if (tg.closest('[data-open-menu]')) { openMenu(); return; }
@@ -2041,7 +2100,7 @@ function swapText(ru) {
   return lead + nbsp(KK[k]) + trail;
 }
 function applyStatic() {
-  const skip = 'script,style,noscript,svg,[data-lang-toggle]';
+  const skip = 'script,style,noscript,svg,[data-lang-toggle],[data-theme-toggle]';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode: n => (n.parentElement && n.parentElement.closest(skip)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
   });
@@ -2055,7 +2114,7 @@ function applyStatic() {
     if (n.nodeValue !== v) n.nodeValue = v;
   }
   $$('[placeholder],[aria-label]').forEach(el => {
-    if (el.closest('[data-lang-toggle]')) return;
+    if (el.closest('[data-lang-toggle],[data-theme-toggle]')) return;
     let o = ORIG_ATTR.get(el);
     I18N_ATTRS.forEach(a => {
       if (!el.hasAttribute(a)) return;
@@ -2068,6 +2127,7 @@ function applyStatic() {
     });
   });
   document.documentElement.lang = LANG === 'kk' ? 'kk' : 'ru';
+  paintThemeToggles();
   document.title = LANG === 'kk' ? KK.title : RU_TITLE;
   const md = $('meta[name="description"]'); if (md) md.content = LANG === 'kk' ? KK.description : RU_DESC;
   $$('[data-lang-toggle]').forEach(b => {
@@ -2078,6 +2138,29 @@ function applyStatic() {
     b.setAttribute('aria-label', toKk ? 'Қазақ тіліне ауысу' : 'Переключить на русский');
   });
 }
+/* ---------- тема: светлая / тёмная ---------- */
+const THEME_KEY = 'aslan_theme';
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+function paintThemeToggles() {
+  const dark = isDark();
+  $$('[data-theme-toggle]').forEach(b => {
+    b.setAttribute('aria-pressed', String(dark));
+    if (b.dataset.themeToggle === 'icon') {
+      b.setAttribute('aria-label', t(dark ? 'Включить светлую тему' : 'Включить тёмную тему'));
+      b.replaceChildren(icon(dark ? 'i-sun' : 'i-moon'));
+    } else {
+      b.textContent = (dark ? '☀ ' : '☾ ') + t(dark ? 'Светлая тема' : 'Тёмная тема');
+    }
+  });
+  const meta = $('meta[name="theme-color"]'); if (meta) meta.content = dark ? '#0B0B0E' : '#0F1C5C';
+}
+function setTheme(dark) {
+  document.documentElement.toggleAttribute('data-theme', false);
+  if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) { /* приватный режим */ }
+  paintThemeToggles();
+}
+
 function setLang(l) {
   if (l === LANG) return;
   LANG = l;
