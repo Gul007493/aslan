@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aslan Parfum — парфюмерия в Караганде · 30 мл от 15 000 ₸ · Акция 2+1</title>
+<meta name="description" content="Парфюм, который дарит воспоминания. Ароматы по мотивам мировых брендов, 30 мл от 15 000 ₸. Акция 2+1 на весь прайс, бесплатная доставка по Казахстану. Заказ в WhatsApp.">
+<meta name="theme-color" content="#0F1C5C">
+
+<!-- Open Graph (превью в WhatsApp / Instagram).
+     TODO(Влад): после публикации на GitHub Pages заменить USERNAME на свой логин,
+     чтобы ссылка на картинку была полной — мессенджеры не понимают относительные пути. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Aslan Parfum">
+<meta property="og:title" content="Aslan Parfum — Парфюм, который дарит воспоминания">
+<meta property="og:description" content="106 ароматов по 30 мл от 15 000 ₸ · Акция 2+1 · Бесплатная доставка по Казахстану · Караганда">
+<meta property="og:url" content="https://USERNAME.github.io/aslan-parfum/">
+<meta property="og:image" content="https://USERNAME.github.io/aslan-parfum/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ВРЕМЕННЫЙ favicon (лев) — заменить, когда придёт логотип клиента -->
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&display=swap">
+
+<script>
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('hov');
+</script>
+
+<style>
+/* ============================================================
+   Aslan Parfum — «Полка бутика»
+   Палитра: светлый холодный фон, тёмно-синий бренда, серебро-фольга
+   Шрифты: Forum (заголовки) + Manrope (текст)
+   ============================================================ */
+:root{
+  --bg:#F3F4F7;
+  --paper:#FFFFFF;
+  --navy:#0F1C5C;
+  --navy-hi:#1B2C78;
+  --navy-lo:#0A1442;
+  --navy-deep:#070E33;
+  --ink:#0F1C5C;
+  --muted:#4A5375;
+  --line:#DADEE7;
+  --silver:#B8BFCB;
+  --silver-hi:#E9ECF2;
+  --foil:linear-gradient(115deg,#F8F9FB 0%,#C9CED8 22%,#EFF1F5 42%,#A9B1BF 60%,#E7EAF0 80%,#BCC3CF 100%);
+  --wb:#CB11AB;
+  --wa:#1FA855;
+  --ff-d:'Forum','Times New Roman',serif;
+  --ff-t:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hdr:64px;
+  --w:150px;--h:200px;--d:54px; /* размеры коробки по умолчанию; секции переопределяют */
+  --ease:cubic-bezier(.2,.75,.15,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--ff-t);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}}
+html.cart-open,html.menu-open{overflow:hidden}
+img,svg{display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.wrap{width:min(100% - 32px,1240px);margin-inline:auto}
+@media(min-width:768px){.wrap{width:min(100% - 64px,1240px)}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ic{width:20px;height:20px;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;border:1.5px solid transparent;cursor:pointer;text-align:center;transition:transform .25s var(--ease),background-color .25s,border-color .25s,box-shadow .25s,color .25s}
+.btn:active{transform:scale(.98)}
+.btn--primary{background:var(--navy);color:#fff;box-shadow:0 14px 28px -16px rgba(15,28,92,.75)}
+.btn--primary:hover{background:var(--navy-hi);transform:translateY(-1px)}
+.btn--ghost{background:#fff;border-color:#C7CCD7;color:var(--navy)}
+.btn--ghost:hover{border-color:var(--navy);transform:translateY(-1px)}
+.btn--wa{background:#fff;border-color:#C7CCD7;color:var(--navy)}
+.btn--wa:hover{border-color:var(--navy);transform:translateY(-1px)}
+.btn--wa .wa-dot,.wa-dot{width:28px;height:28px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;flex:none}
+.wa-dot .ic{width:17px;height:17px}
+.btn--order{background:var(--navy);color:#fff}
+.btn--order:hover{background:var(--navy-hi)}
+.btn--wb{background:var(--wb);color:#fff;box-shadow:0 14px 28px -16px rgba(203,17,171,.7)}
+.btn--wb:hover{transform:translateY(-1px);background:#B30F97}
+.btn--light{background:#fff;color:var(--navy)}
+.btn--light:hover{background:var(--silver-hi)}
+.btn--block{width:100%}
+.wb-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--wb);color:#fff;font-weight:800;font-size:12px;letter-spacing:.02em;line-height:1;flex:none}
+
+/* ---------- шапка ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hdr);background:rgba(243,244,247,.97);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.hdr.is-scrolled{border-color:var(--line);box-shadow:0 10px 30px -24px rgba(15,28,92,.5)}
+.hdr__in{height:100%;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo__mark{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;--lion-bg:var(--navy);flex:none;box-shadow:inset 0 0 0 1.5px rgba(184,191,203,.55)}
+.logo__mark svg{width:29px;height:29px}
+.logo__txt{display:flex;flex-direction:column;line-height:1}
+.logo__txt b{font:400 19px/1 var(--ff-d);letter-spacing:.14em;padding-top:2px}
+.logo__txt small{font:800 8.5px/1 var(--ff-t);letter-spacing:.44em;color:var(--muted);margin-top:4px}
+.nav{display:none}
+.hdr__act{display:flex;align-items:center;gap:8px}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:border-color .25s}
+.cart-btn:hover{border-color:var(--navy)}
+.cart-count{min-width:22px;height:22px;border-radius:11px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center;padding:0 6px;line-height:1}
+.bump{animation:bump .55s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.5)}65%{transform:scale(.9)}100%{transform:scale(1)}}
+.menu-btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.menu-btn__ic{display:grid;gap:4px}
+.menu-btn__ic i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+@media(max-width:399px){.cart-btn__lbl{display:none}.cart-btn{padding:0 10px}}
+@media(min-width:1024px){
+  :root{--hdr:72px}
+  .nav{display:flex;gap:26px;margin-right:8px}
+  .nav a{text-decoration:none;font-weight:600;font-size:15px;position:relative;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
+  .nav a::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--navy);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  .nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav .dot{width:7px;height:7px;border-radius:50%;background:var(--wb)}
+  .menu-btn{display:none}
+  .logo__mark{width:44px;height:44px}
+  .logo__mark svg{width:34px;height:34px}
+  .logo__txt b{font-size:22px}
+}
+
+/* ---------- мобильное меню ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:0 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;overflow-y:auto}
+html.menu-open .menu{transform:none;visibility:visible;transition-delay:0s}
+.menu__top{height:var(--hdr);display:flex;align-items:center;justify-content:space-between;flex:none}
+.menu__top .logo__txt small{color:var(--silver)}
+.menu__top .logo__mark{background:#fff;color:var(--navy);--lion-bg:#fff}
+.menu__close{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.menu__links{list-style:none;margin:8px 0 24px;padding:0}
+.menu__links a{display:flex;align-items:center;justify-content:space-between;min-height:58px;font:400 30px/1.1 var(--ff-d);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.menu__links a span{font:700 14px var(--ff-t);color:var(--silver)}
+.menu__cta{display:grid;gap:10px;margin-top:auto}
+.menu__meta{margin:18px 0 0;color:#AEB6C6;font-size:15px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:calc(var(--hdr) + 22px) 0 0;overflow:hidden;display:flex;flex-direction:column}
+.hero__wall{order:2}
+.hero__in{position:relative;z-index:2}
+.eyebrow{font:800 12px/1.3 var(--ff-t);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.eyebrow::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,var(--silver),var(--navy));flex:none}
+.eyebrow--light{color:#AEB6C6}
+.eyebrow--light::before{background:linear-gradient(90deg,rgba(255,255,255,.2),#fff)}
+.hero__title{font:400 clamp(44px,12.2vw,118px)/1.02 var(--ff-d);letter-spacing:-.01em;margin:0 0 18px;padding-bottom:.04em}
+.ln{display:block}
+.hl{background:var(--foil);background-repeat:no-repeat;background-size:100% .13em;background-position:0 92%;padding-bottom:.06em}
+.hero__sub{font-size:17px;line-height:1.5;color:var(--muted);max-width:33em;margin:0 0 18px}
+.hero__sub b{color:var(--navy);font-weight:800;white-space:nowrap}
+.hero__facts{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:15px;line-height:1.2}
+.badge .ic{width:18px;height:18px}
+.badge--promo{background:var(--navy);color:#fff;border-color:var(--navy)}
+.foil-text{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.hero__cta{display:grid;gap:10px;margin-bottom:10px}
+.wb-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;font-weight:600;font-size:16px;color:var(--navy);min-height:48px;text-decoration:none}
+.wb-link u{text-decoration-thickness:1px;text-underline-offset:4px}
+.hero__wall{position:relative;height:270px;margin-top:4px;pointer-events:none}
+@media(min-width:640px){
+  .hero__cta{display:flex;flex-wrap:wrap}
+  .hero__wall{height:380px}
+}
+@media(min-width:1024px){
+  .hero{min-height:min(100svh,940px);flex-direction:row;align-items:center;padding:calc(var(--hdr) + 24px) 0 56px}
+  .hero__in{width:min(100% - 64px,1240px)}
+  .hero__txt{max-width:600px}
+  .hero__title{font-size:clamp(64px,6.4vw,104px)}
+  .hero__wall{position:absolute;top:var(--hdr);right:-2%;bottom:0;width:52%;height:auto;margin:0}
+  .hero__wall::before{content:'';position:absolute;inset:0 auto 0 0;width:18%;background:linear-gradient(90deg,var(--bg) 0%,rgba(243,244,247,0));z-index:2}
+}
+@media(min-width:1400px){.hero__txt{max-width:690px}}
+
+/* стена коробок */
+.wall{position:absolute;inset:0;perspective:1500px;display:flex;align-items:center;justify-content:center}
+.wall__rig{transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(5deg);display:grid;gap:26px;will-change:transform}
+.wall__row{display:flex;align-items:flex-end;gap:12px;padding:0 16px;position:relative;will-change:transform}
+.wall__row::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:12px;border-radius:2px;background:linear-gradient(180deg,#FFFFFF 0%,#E3E6ED 55%,#C9CED8 100%);box-shadow:0 16px 22px -14px rgba(15,28,92,.5)}
+.wall__slot{flex:none}
+.wall .box3d{cursor:default;transition:transform .9s var(--ease)}
+.wall .box3d.is-pulled{transform:translateY(-10px) scale(1.07)}
+@media(max-width:639px){.wall__rig{gap:20px;transform:rotateY(-10deg) rotateX(4deg)}}
+
+/* ---------- 3D-коробка ---------- */
+.box3d{--bx:-9deg;--by:-26deg;width:var(--w);height:var(--h);position:relative;perspective:1100px;flex:none;cursor:pointer;transition:transform .5s var(--ease);-webkit-tap-highlight-color:transparent;outline-offset:10px;border-radius:2px;container-type:size}
+.box3d::after{content:'';position:absolute;left:2%;right:-14%;bottom:-9px;height:18px;background:radial-gradient(closest-side,rgba(8,16,58,.42),rgba(8,16,58,0));z-index:-1;transition:transform .5s var(--ease),opacity .5s}
+.box3d__body{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--bx) + var(--rx,0deg))) rotateY(calc(var(--by) + var(--ry,0deg) + var(--flip,0deg)));transition:transform .85s var(--ease)}
+.box3d.is-flipped{--flip:180deg}
+.hov .box3d[data-flip]:hover{--flip:180deg}
+.f{position:absolute;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.f--front,.f--back{inset:0}
+.f--front{transform:translateZ(calc(var(--d) / 2));background:linear-gradient(162deg,#1D2E80 0%,#13226B 46%,#0C185A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10% 9%;text-align:center;color:#E9ECF2}
+.f--back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2));background:linear-gradient(200deg,#1A2A7B 0%,#0E1B60 60%,#0B1757 100%);display:flex;flex-direction:column;align-items:flex-start;padding:10% 9% 9%;gap:3%;color:#E9ECF2;text-align:left}
+.f--r,.f--l{top:0;height:100%;width:calc(var(--d) + 1px);left:calc(50% - var(--d) / 2)}
+.f--r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - .5px));background:linear-gradient(90deg,#0C1852 0%,#091243 100%)}
+.f--l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2 - .5px));background:linear-gradient(270deg,#0E1B5E 0%,#0A1447 100%)}
+.f--t,.f--b{left:0;width:100%;height:calc(var(--d) + 1px);top:calc(50% - var(--d) / 2)}
+.f--t{transform:rotateX(90deg) translateZ(calc(var(--h) / 2 - .5px));background:linear-gradient(180deg,#3A4A9E 0%,#24347F 100%)}
+.f--t::after{content:'';position:absolute;left:9%;right:9%;top:50%;height:1px;background:rgba(214,219,229,.45)}
+.f--b{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2 - .5px));background:#060C30}
+.f__frame{position:absolute;inset:6px;border:1px solid rgba(201,206,216,.42);border-radius:1px;pointer-events:none}
+.f__emb{width:38cqw;height:38cqw;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2C3E96,#0F1C5C 70%);box-shadow:inset 0 0 0 1px rgba(214,219,229,.65),0 0 0 3px rgba(214,219,229,.12);margin-bottom:8%;color:#E6E9EF;--lion-bg:#16256F;flex:none}
+.f__emb svg{width:80%;height:80%}
+.f__brand{font:800 max(6px,5cqw)/1 var(--ff-t);letter-spacing:.32em;padding-left:.32em;color:var(--silver);margin-bottom:7%;white-space:nowrap}
+.f__name{font:400 max(10px,9.6cqw)/1.12 var(--ff-d);color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
+.f__price{font:700 max(8px,6.4cqw)/1 var(--ff-t);color:var(--silver);margin-top:8%;letter-spacing:.04em;white-space:nowrap}
+.f__sheen{position:absolute;top:-10%;bottom:-10%;left:-60%;width:220%;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.17) 50%,rgba(255,255,255,0) 60%);transform:translateX(var(--sx,-18%));transition:transform .85s var(--ease);pointer-events:none}
+.f__cat{font:800 max(8px,5.6cqw)/1.2 var(--ff-t);letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+.f__bname{font:400 max(11px,9.6cqw)/1.1 var(--ff-d);color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.f__nlabel{font:800 max(7px,5cqw)/1 var(--ff-t);letter-spacing:.18em;text-transform:uppercase;color:#8F98AD;margin-top:3%}
+.f__notes{font:500 max(10px,7.2cqw)/1.35 var(--ff-t);color:#D8DCE6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.f__notes--na{color:#AEB6C6;font-style:normal}
+.f__bprice{margin-top:auto;font:800 max(11px,8.6cqw)/1 var(--ff-t);color:#fff;white-space:nowrap}
+.f__take{width:100%;min-height:max(28px,15cqh);margin-top:4%;border-radius:999px;border:0;background:var(--foil);color:var(--navy);font:800 max(10px,7cqw)/1 var(--ff-t);cursor:pointer;padding:0 6px;white-space:nowrap}
+.f__take:hover{filter:brightness(1.05)}
+.f__ribbon{position:absolute;top:0;left:0;right:0;height:22%;background:var(--tint,var(--foil))}
+.f__spine{position:absolute;left:50%;top:27%;bottom:6%;writing-mode:vertical-rl;transform:translateX(-50%);font:800 max(6px,calc(var(--d) * .2))/1 var(--ff-t);letter-spacing:.2em;text-transform:uppercase;color:#C9CED8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:70%}
+@container (max-width:132px){
+  .f__cat,.f__nlabel{display:none}
+  .f__notes{-webkit-line-clamp:3}
+}
+/* коробка-подарок (блок 2+1) */
+.box3d.is-gift .f--front::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:13%;transform:translateX(-50%);background:var(--foil);z-index:1}
+.box3d.is-gift .f--front::after{content:'';position:absolute;left:0;right:0;top:58%;height:10%;background:var(--foil);z-index:1}
+.box3d.is-gift .f--t::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:13%;transform:translateX(-50%);background:var(--foil)}
+.box3d.is-gift .f__emb,.box3d.is-gift .f__name,.box3d.is-gift .f__brand{position:relative;z-index:2}
+
+/* летящий клон */
+.box3d--fly{position:fixed;z-index:90;pointer-events:none;margin:0}
+.box3d--fly::after{display:none}
+
+/* ---------- карточка на полке ---------- */
+.card{display:flex;flex-direction:column;min-width:0;position:relative}
+.card__stage{display:flex;justify-content:center;align-items:flex-end;height:calc(var(--h) + 38px);position:relative}
+.card__plank{height:14px;margin-top:-2px;background:linear-gradient(180deg,#FFFFFF 0%,#E4E7EE 50%,#CBD0DA 100%);box-shadow:0 14px 18px -16px rgba(15,28,92,.55);position:relative;z-index:1}
+.hov .card:hover .box3d,.card:focus-within .box3d{transform:translateY(-6px)}
+.hov .card:hover .box3d::after{transform:scale(.88);opacity:.75}
+.tag{flex:1;display:flex;flex-direction:column;gap:5px;margin:12px 6px 0;padding:13px 12px 12px;background:#fff;color:var(--navy);border-radius:12px;border:1px solid var(--line);position:relative}
+.tag::before{content:'';position:absolute;left:14px;right:14px;top:-1px;height:2px;background:var(--foil);border-radius:2px}
+.tag__cat{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.tag__name{margin:0;font:700 16px/1.3 var(--ff-t);color:var(--navy);overflow-wrap:anywhere}
+.tag__price{font:800 18px/1.1 var(--ff-t);margin-top:auto;padding-top:6px;white-space:nowrap}
+.btn-add{min-height:44px;width:100%;margin-top:6px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background-color .25s,transform .2s}
+.btn-add .ic{width:17px;height:17px}
+.btn-add:hover{background:var(--navy-hi)}
+.btn-add:active{transform:scale(.97)}
+.btn-add.is-added{background:#2D3F8F}
+
+/* ---------- полоса преимуществ ---------- */
+.perks{padding:30px 0 8px;position:relative;z-index:2}
+.perks__list{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.perks__list li{background:#fff;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.perks__list li:last-child{grid-column:1 / -1;flex-direction:row;align-items:center;gap:12px;background:var(--navy);color:#fff}
+.perks__list .ic{width:26px;height:26px;color:var(--navy)}
+.perks__list li:last-child .ic{color:#fff}
+.perks__list b{font-size:16px;line-height:1.3}
+.perks__list span{font-size:15px;color:var(--muted);line-height:1.35}
+.perks__list li:last-child span{color:#C9CED8}
+@media(min-width:1024px){
+  .perks{padding:8px 0 0;margin-top:-8px}
+  .perks__list{grid-template-columns:repeat(5,1fr)}
+  .perks__list li{padding:20px 18px}
+  .perks__list li:last-child{grid-column:auto;flex-direction:column;align-items:flex-start;gap:6px}
+}
+
+/* ---------- секции ---------- */
+.sec{padding:76px 0}
+@media(min-width:1024px){.sec{padding:120px 0}}
+.sec__head{max-width:780px;margin-bottom:30px}
+.h2{font:400 clamp(36px,8.6vw,74px)/1.04 var(--ff-d);margin:0 0 14px;letter-spacing:-.005em;padding-bottom:.04em}
+.sec__lead{font-size:17px;color:var(--muted);margin:0;max-width:40em}
+
+/* ---------- фирменная полка ---------- */
+.shelf{background:radial-gradient(120% 85% at 50% 0%,#1D2F80 0%,#0F1C5C 48%,#0A1442 100%);color:#fff;position:relative;overflow:hidden}
+.shelf__pin{padding:68px 0 56px}
+.shelf__head{display:grid;gap:18px;margin-bottom:22px}
+.shelf .h2{color:#fff}
+.shelf__lead{color:#C9CED8;font-size:17px;margin:0}
+.shelf__lead b{color:#fff}
+.shelf__side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.hint{display:inline-flex;align-items:center;gap:10px;margin:0;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:15px;font-weight:600;color:#EEF0F5;transition:opacity .45s,transform .45s}
+.hint.is-gone{opacity:0;transform:translateY(-4px);pointer-events:none}
+.hint__ic{display:inline-block;font-weight:800;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+.skip{color:#fff;font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.shelf__nav{display:none;gap:8px}
+.shelf__nav button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.shelf__nav button:hover{background:rgba(255,255,255,.1)}
+.shelf__vp{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-inline:16px}
+.shelf__vp::-webkit-scrollbar{display:none}
+.shelf__track{display:flex;width:max-content;padding:0 16px;--w:150px;--h:200px;--d:54px}
+.shelf .card{width:204px;scroll-snap-align:start}
+.shelf .card__stage::before{content:'';position:absolute;left:50%;bottom:0;width:150%;height:110%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 62%,rgba(150,172,255,.26),rgba(150,172,255,0));pointer-events:none}
+.shelf .card__plank{background:linear-gradient(180deg,#F1F3F7 0%,#BAC1CD 55%,#8A93A6 100%);box-shadow:0 18px 24px -16px rgba(0,0,0,.6)}
+.shelf .tag{border-color:transparent}
+.shelf .box3d::after{background:radial-gradient(closest-side,rgba(0,4,30,.6),rgba(0,4,30,0))}
+@media(min-width:1024px){
+  .shelf__head{grid-template-columns:1fr auto;align-items:end;gap:28px}
+  .shelf .h2{font-size:clamp(44px,4.4vw,66px);margin-bottom:10px}
+  .shelf__side{flex-direction:column;align-items:flex-end;gap:6px}
+  .shelf__track{--w:176px;--h:236px;--d:62px;padding-inline:max(32px,calc((100vw - 1240px) / 2))}
+  .shelf .card{width:250px}
+  .hov .shelf:not(.is-pinned) .shelf__nav{display:inline-flex}
+  .shelf.is-pinned .shelf__pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hdr) + 20px) 0 28px}
+  .shelf.is-pinned .shelf__vp{overflow:visible;scroll-snap-type:none}
+}
+@media(min-width:1024px) and (max-height:880px){
+  .shelf__track{--w:148px;--h:198px;--d:52px}
+  .shelf .card{width:220px}
+  .shelf .h2{font-size:clamp(40px,3.6vw,52px)}
+  .shelf .card__stage{height:calc(var(--h) + 28px)}
+  .shelf .tag{padding:10px 12px;gap:3px}
+  .shelf.is-pinned .shelf__pin{padding:calc(var(--hdr) + 12px) 0 18px}
+  .shelf__head{margin-bottom:12px}
+  .shelf.is-pinned .shelf__track{will-change:transform}
+}
+
+/* ---------- каталог ---------- */
+.filters{display:grid;gap:12px;margin:0 0 22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;transition:background-color .25s,color .25s,border-color .25s}
+.tab small{font-size:13px;font-weight:700;opacity:.55;margin-left:4px}
+.tab:hover{border-color:var(--navy)}
+.tab[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab[aria-pressed="true"] small{opacity:.75}
+.filters__row{display:grid;gap:10px}
+.search{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:border-color .25s}
+.search:focus-within{border-color:var(--navy)}
+.search input{border:0;outline:0;flex:1;font-size:16px;font-weight:500;background:transparent;color:var(--navy);min-width:0;min-height:48px}
+.search input::placeholder{color:#7D859F}
+.sort select{width:100%;min-height:52px;border-radius:999px;border:1px solid var(--line);padding:0 44px 0 18px;font-size:16px;font-weight:700;color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230F1C5C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+@media(min-width:768px){
+  .tabs{margin:0;padding:2px 0 4px;flex-wrap:wrap}
+  .filters__row{grid-template-columns:1fr 260px}
+}
+.cat__count{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px;--w:118px;--h:158px;--d:42px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));--w:134px;--h:180px;--d:48px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));--w:146px;--h:196px;--d:52px}}
+.grid .card:nth-child(2n+1) .card__plank{border-radius:3px 0 0 3px}
+.cat__more{display:flex;justify-content:center;margin-top:34px}
+.cat__empty{grid-column:1 / -1;padding:40px 20px;text-align:center;background:#fff;border:1px dashed #C3C9D5;border-radius:20px}
+.cat__empty p{margin:0 0 14px;font-size:17px}
+.nojs{padding:24px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:17px}
+
+/* ---------- квиз ---------- */
+.quiz{background:linear-gradient(180deg,var(--bg) 0%,#E9ECF2 100%)}
+.quiz__card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px 16px 24px;box-shadow:0 40px 70px -50px rgba(15,28,92,.45)}
+@media(min-width:768px){.quiz__card{padding:40px}}
+.qz__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;min-height:44px}
+.qz__prog{display:flex;gap:6px}
+.qz__prog i{width:30px;height:4px;border-radius:2px;background:var(--line);transition:background-color .3s}
+.qz__prog i.on{background:var(--navy)}
+.qz__step{font-weight:700;font-size:15px;color:var(--muted)}
+.qz__q{font:400 clamp(30px,6.4vw,46px)/1.1 var(--ff-d);margin:0 0 20px;padding-bottom:.04em}
+.qz__opts{display:grid;gap:10px}
+@media(min-width:640px){.qz__opts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.qz__opt{min-height:68px;padding:14px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:border-color .25s,background-color .25s,transform .25s var(--ease)}
+.qz__opt b{font-size:18px;font-weight:700}
+.qz__opt span{font-size:15px;color:var(--muted)}
+.qz__opt:hover{border-color:var(--navy);transform:translateY(-2px)}
+.qz__opt.is-on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qz__opt.is-on span{color:#C9CED8}
+.qz__back{background:none;border:0;font-weight:700;font-size:15px;min-height:44px;padding:0 4px;cursor:pointer;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+.qz__res{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px;--w:132px;--h:176px;--d:46px}
+.qz__res::-webkit-scrollbar{display:none}
+.qz__res .card{width:200px;flex:none;scroll-snap-align:start}
+@media(min-width:768px){.qz__res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0;--w:146px;--h:196px;--d:52px}.qz__res .card{width:auto}}
+.qz__why{margin:0 0 6px;color:var(--muted);font-size:16px}
+.qz__actions{display:grid;gap:10px;margin-top:26px}
+@media(min-width:768px){.qz__actions{display:flex;flex-wrap:wrap}}
+
+/* ---------- акция 2+1 ---------- */
+.promo{background:var(--foil);position:relative;overflow:hidden;padding:76px 0}
+.promo::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 60% at 80% 40%,rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.promo__in{position:relative;display:grid;gap:40px;align-items:center}
+.promo__big{font:400 clamp(130px,40vw,280px)/.8 var(--ff-d);margin:0 0 18px;color:var(--navy);letter-spacing:-.02em;padding-top:.06em}
+.promo__h{font:400 clamp(30px,6.6vw,48px)/1.08 var(--ff-d);margin:0 0 12px}
+.promo p:not(.eyebrow):not(.promo__big){font-size:17px;max-width:32em;margin:0 0 12px}
+.promo__ex{background:rgba(255,255,255,.72);border:1px solid rgba(15,28,92,.12);border-radius:16px;padding:14px 16px;margin:18px 0 22px;font-size:16px;max-width:34em}
+.promo__ex s{color:var(--muted)}
+.promo__ex b{font-size:18px}
+.promo__boxes{display:flex;justify-content:center;align-items:flex-end;gap:16px;--w:96px;--h:132px;--d:36px;padding-top:20px}
+.pb{display:flex;flex-direction:column;align-items:center;gap:20px}
+.pb__lbl{font-weight:800;font-size:16px;white-space:nowrap;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid rgba(15,28,92,.12)}
+.pb--gift .pb__lbl{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pb__plus{font:400 40px/1 var(--ff-d);color:var(--navy);align-self:center;margin-bottom:48px}
+@media(min-width:640px){.promo__boxes{--w:124px;--h:168px;--d:46px;gap:22px}}
+@media(min-width:1024px){.promo{padding:120px 0}.promo__in{grid-template-columns:1.05fr 1fr}.promo__boxes{--w:150px;--h:204px;--d:56px}}
+
+/* ---------- как заказать ---------- */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px 24px;position:relative}
+.steps__n{font:400 60px/1 var(--ff-d);color:var(--navy);display:block;padding-top:.04em}
+.steps__n::after{content:'';display:block;width:40px;height:2px;margin-top:12px;background:var(--foil)}
+.steps h3{font:800 19px/1.3 var(--ff-t);margin:14px 0 6px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.how__info{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.how__info{grid-template-columns:1fr 1fr}}
+.info{display:flex;gap:16px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:22px;padding:22px 20px}
+.info .ic{width:30px;height:30px;color:#fff;margin-top:2px}
+.info b{display:block;font-size:18px;margin-bottom:4px}
+.info p{margin:0;color:#C9CED8}
+.info--light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.info--light .ic{color:var(--navy)}
+.info--light p{color:var(--muted)}
+.how__wb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;font-weight:600;font-size:16px}
+.how__wb a{color:var(--navy);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- Wildberries ---------- */
+.wbsec{padding:0 0 76px}
+@media(min-width:1024px){.wbsec{padding:0 0 120px}}
+.wbcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px 20px;display:grid;gap:18px;position:relative;overflow:hidden}
+.wbcard__off{font:400 clamp(84px,24vw,170px)/.85 var(--ff-d);color:var(--navy);margin:0;padding-top:.06em;letter-spacing:-.02em}
+.wbcard .h2{font-size:clamp(32px,7vw,56px)}
+.wbcard p:not(.wbcard__off){margin:0;color:var(--muted);font-size:17px}
+.wbcard__btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(min-width:900px){.wbcard{grid-template-columns:auto 1fr;align-items:center;gap:20px 56px;padding:48px 56px}}
+
+/* ---------- отзывы ---------- */
+.rev{display:grid;gap:14px}
+@media(min-width:900px){.rev{grid-template-columns:repeat(3,1fr)}}
+.rev__card{border:1.5px dashed #BFC6D3;border-radius:22px;padding:22px;background:rgba(255,255,255,.55);min-height:200px;display:flex;flex-direction:column;gap:12px}
+.rev__q{font:400 64px/.5 var(--ff-d);color:var(--silver);height:26px}
+.rev__card p{margin:0;font-size:17px;color:var(--muted)}
+.rev__who{margin-top:auto!important;font-weight:700;color:var(--navy)!important;font-size:16px!important}
+.rev__ph{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7D859F;border:1px solid #CDD2DC;border-radius:999px;padding:4px 10px}
+.rev__more{margin-top:22px}
+
+/* ---------- контакты ---------- */
+.ct{display:grid;gap:14px}
+@media(min-width:900px){.ct{grid-template-columns:1.1fr 1fr}}
+.ct__main{background:var(--navy);color:#fff;border-radius:28px;padding:28px 22px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+.ct__main::after{content:'';position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(160,180,255,.25),rgba(160,180,255,0) 70%)}
+.ct__main h3{font:400 clamp(30px,6vw,44px)/1.1 var(--ff-d);margin:0}
+.ct__main p{margin:0;color:#C9CED8;font-size:17px}
+.ph-note{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0F1C5C;background:var(--foil);border-radius:999px;padding:4px 10px}
+.ct__btns{display:grid;gap:10px;position:relative;z-index:1;margin-top:auto}
+@media(min-width:640px){.ct__btns{display:flex;flex-wrap:wrap}}
+.ct__list{list-style:none;margin:0;padding:6px 22px;background:#fff;border:1px solid var(--line);border-radius:28px}
+.ct__list li{display:flex;align-items:center;gap:14px;min-height:72px;border-bottom:1px solid var(--line);padding:12px 0}
+.ct__list li:last-child{border-bottom:0}
+.ct__list .ic{width:26px;height:26px}
+.ct__list small{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ct__list a,.ct__list b{font-weight:700;font-size:17px;text-decoration:none}
+.ct__list a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- футер ---------- */
+.ftr{background:var(--navy-deep);color:#C9CED8;padding:56px 0 calc(110px + env(safe-area-inset-bottom))}
+@media(min-width:1024px){.ftr{padding:72px 0 40px}}
+.ftr__top{display:grid;gap:28px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12)}
+@media(min-width:900px){.ftr__top{grid-template-columns:1.4fr 1fr 1fr}}
+.ftr .logo{color:#fff}
+.ftr .logo__mark{background:#fff;color:var(--navy);--lion-bg:#fff}
+.ftr .logo__txt small{color:var(--silver)}
+.ftr__slogan{font:400 26px/1.2 var(--ff-d);color:#fff;margin:16px 0 0;max-width:16em}
+.ftr h4{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8F98AD}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ftr ul a{display:inline-flex;align-items:center;gap:8px;min-height:40px;text-decoration:none;color:#E6E9EF;font-weight:600}
+.ftr ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.ftr__legal{padding-top:22px;display:grid;gap:8px;font-size:14px;color:#8F98AD}
+.ftr__legal p{margin:0}
+
+/* ---------- нижняя панель (телефон) ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(243,244,247,.97);border-top:1px solid var(--line);transition:transform .4s var(--ease)}
+html.cart-open .mbar,html.menu-open .mbar{transform:translateY(115%)}
+.mbar a,.mbar button{min-height:50px;border-radius:999px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;padding:0 12px;white-space:nowrap}
+.mbar__wa{background:#fff;border:1.5px solid #C7CCD7;color:var(--navy)}
+.mbar__cart{background:var(--navy);border:0;color:#fff}
+.mbar__cart .cart-count{background:#fff;color:var(--navy)}
+.mbar__total{font-weight:700;opacity:.8;font-size:14px}
+@media(min-width:1024px){.mbar{display:none}}
+
+/* ---------- корзина ---------- */
+.scrim{position:fixed;inset:0;z-index:65;background:rgba(7,14,51,.5);opacity:0;pointer-events:none;transition:opacity .4s}
+html.cart-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100%);z-index:70;background:var(--bg);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;box-shadow:-30px 0 60px -30px rgba(7,14,51,.5)}
+html.cart-open .drawer{transform:none;visibility:visible;transition-delay:0s}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;min-height:var(--hdr);border-bottom:1px solid var(--line);background:#fff;flex:none}
+.drawer__head h2{font:400 32px/1 var(--ff-d);margin:0;padding-top:.06em}
+.x{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.x:hover{border-color:var(--navy)}
+.drawer__body{flex:1;overflow-y:auto;padding:8px 18px 28px;overscroll-behavior:contain}
+.cart-empty{text-align:center;padding:40px 10px 20px}
+.cart-empty .box3d{margin:10px auto 34px;--w:96px;--h:130px;--d:36px;cursor:default}
+.cart-empty p{font-size:17px;margin:0 0 16px;color:var(--muted)}
+.cart-list{list-style:none;margin:0;padding:0}
+.ci{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci__box{width:46px;height:60px;border-radius:3px;background:linear-gradient(160deg,#1D2E80,#0C185A);display:grid;place-items:center;color:#E6E9EF;box-shadow:inset 0 0 0 1px rgba(201,206,216,.4),5px 4px 0 -1px #0A1447;--lion-bg:#16256F}
+.ci__box svg{width:28px;height:28px}
+.ci__name{margin:0;font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.ci__meta{margin:3px 0 0;color:var(--muted);font-size:15px}
+.ci__gift{margin:8px 0 0;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--foil);font-weight:800;font-size:13px;color:var(--navy)}
+.ci__right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:20px;font-weight:600;cursor:pointer;border-radius:50%;display:grid;place-items:center;line-height:1}
+.qty button:hover{background:var(--bg)}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.ci__sum{font-weight:800;font-size:16px;white-space:nowrap}
+.ci__del{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14px;cursor:pointer;min-height:32px;padding:0}
+.cart-hint{margin:16px 0;padding:12px 14px;border-radius:14px;background:#fff;border:1px dashed #A9B1BF;font-weight:700;font-size:15px}
+.cart-hint:empty{display:none}
+.sum{margin:6px 0 22px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:16px}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;text-align:right;font-weight:700;white-space:nowrap}
+.sum__total{padding-top:12px;border-top:1px solid var(--line);font:400 28px/1 var(--ff-d)!important;color:var(--navy)!important}
+.sum__total + dd{padding-top:12px;border-top:1px solid var(--line);font:400 28px/1 var(--ff-d)}
+.order h3{font:400 26px/1.1 var(--ff-d);margin:0 0 12px}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-size:14px;font-weight:800}
+.fld label span{font-weight:600;color:var(--muted)}
+.fld input,.fld textarea{width:100%;min-height:50px;border-radius:12px;border:1px solid #C7CCD7;padding:0 14px;font-size:16px;font-weight:500;background:#fff;color:var(--navy);outline:0;transition:border-color .2s}
+.fld textarea{min-height:84px;padding:12px 14px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--navy)}
+.fld input[aria-invalid="true"]{border-color:#B42318}
+.fld__err{color:#B42318;font-size:14px;font-weight:600;margin:0}
+.fld__err:empty{display:none}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.order__note{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:center}
+.order__ok{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15px}
+.order__ok:empty{display:none}
+.cart-wb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;min-height:56px;text-align:center}
+
+/* ---------- появление: «выдвигается с полки» + строки-этикетки ---------- */
+html.js [data-lines] .ln{opacity:0;transform:translateX(-.32em);transition:opacity .8s ease,transform 1s var(--ease);transition-delay:calc(var(--i,0) * 120ms)}
+html.js [data-lines].in .ln{opacity:1;transform:none}
+html.js [data-pull]{opacity:0;transform:perspective(900px) translate3d(0,10px,-90px);transition:opacity .7s ease,transform .95s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+html.js [data-pull].in{opacity:1;transform:none}
+
+/* Ограничение анимаций: уважаем настройку устройства (решение для этого проекта) */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  html.js [data-lines] .ln,html.js [data-pull]{opacity:1;transform:none;transition:none}
+  .box3d,.box3d__body,.f__sheen,.wall .box3d,.btn,.btn-add,.qz__opt{transition:none}
+  .hint__ic,.bump{animation:none}
+  .menu,.drawer,.scrim,.mbar{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG-спрайт ===== -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- ВРЕМЕННЫЙ лев-плейсхолдер. Заменить на логотип клиента (images/logo.svg) -->
+  <symbol id="i-lion" viewBox="0 0 100 100">
+    <g fill="currentColor">
+      <ellipse cx="50" cy="19" rx="8.5" ry="13"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(30 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(60 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(90 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(120 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(150 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(180 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(210 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(240 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(270 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(300 50 50)"/>
+      <ellipse cx="50" cy="19" rx="8.5" ry="13" transform="rotate(330 50 50)"/>
+    </g>
+    <circle cx="35.5" cy="34" r="6.5" fill="currentColor" stroke="var(--lion-bg,#0F1C5C)" stroke-width="2.6"/>
+    <circle cx="64.5" cy="34" r="6.5" fill="currentColor" stroke="var(--lion-bg,#0F1C5C)" stroke-width="2.6"/>
+    <circle cx="50" cy="52" r="21.5" fill="currentColor" stroke="var(--lion-bg,#0F1C5C)" stroke-width="3"/>
+    <g fill="none" stroke="var(--lion-bg,#0F1C5C)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38.5 47.5q4-3.6 8 0M53.5 47.5q4-3.6 8 0"/>
+      <path d="M50 60.5v4.5M50 65q-4 4.2-8.6 1.6M50 65q4 4.2 8.6 1.6"/>
+    </g>
+    <path d="M44.6 54.2h10.8l-5.4 6.3z" fill="var(--lion-bg,#0F1C5C)"/>
+  </symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.8a3 3 0 0 1 6 0V10"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.2 7.6 8 12 8zm0 0s1.5-4.5 4-3.8.4 3.8-4 3.8z"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5S14.6 17.9 12 20.5M12 3.5C9.4 6.1 8.4 8.9 8.4 12s1 5.9 3.6 8.5"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3.5h6M10 3.5v3.2h4V3.5M7.5 9.5a2 2 0 0 1 2-2.8h5a2 2 0 0 1 2 2.8l-.4 9.3a1.8 1.8 0 0 1-1.8 1.7H9.7a1.8 1.8 0 0 1-1.8-1.7z"/><path d="M10 13h4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+</svg>
+
+<a class="vh" href="#catalog">Перейти к каталогу</a>
+
+<!-- ===== ШАПКА ===== -->
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="Aslan Parfum — наверх">
+      <!-- ВРЕМЕННЫЙ логотип (лев в круге). Заменить на файл клиента из images/ -->
+      <span class="logo__mark"><svg aria-hidden="true"><use href="#i-lion"/></svg></span>
+      <span class="logo__txt"><b>ASLAN</b><small>PARFUM</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#catalog">Каталог</a>
+      <a href="#quiz">Подбор аромата</a>
+      <a href="#how">Как заказать</a>
+      <a href="#wb"><span class="dot" aria-hidden="true"></span>Wildberries</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr__act">
+      <button class="cart-btn" type="button" data-open-cart data-fly-target aria-label="Открыть корзину">
+        <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="cart-btn__lbl">Корзина</span>
+        <span class="cart-count" data-cart-count>0</span>
+      </button>
+      <button class="menu-btn" type="button" data-open-menu aria-expanded="false" aria-controls="menu">
+        <span class="menu-btn__ic" aria-hidden="true"><i></i><i></i></span>Меню
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== МОБИЛЬНОЕ МЕНЮ ===== -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
+  <div class="menu__top">
+    <a class="logo" href="#top" data-close-menu aria-label="Aslan Parfum — наверх">
+      <span class="logo__mark"><svg aria-hidden="true"><use href="#i-lion"/></svg></span>
+      <span class="logo__txt"><b>ASLAN</b><small>PARFUM</small></span>
+    </a>
+    <button class="menu__close" type="button" data-close-menu>Закрыть ✕</button>
+  </div>
+  <ul class="menu__links">
+    <li><a href="#catalog" data-close-menu>Каталог <span>106 ароматов</span></a></li>
+    <li><a href="#signature" data-close-menu>Фирменная полка <span>Borz и др.</span></a></li>
+    <li><a href="#quiz" data-close-menu>Подбор аромата <span>4 вопроса</span></a></li>
+    <li><a href="#promo" data-close-menu>Акция 2+1</a></li>
+    <li><a href="#how" data-close-menu>Как заказать</a></li>
+    <li><a href="#wb" data-close-menu>Wildberries <span>−30%</span></a></li>
+    <li><a href="#contacts" data-close-menu>Контакты</a></li>
+  </ul>
+  <div class="menu__cta">
+    <a class="btn btn--light" href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>Заказать в WhatsApp</a>
+    <a class="btn btn--wb" href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb>Открыть на Wildberries</a>
+  </div>
+  <p class="menu__meta">Каждый день 10:00–20:00 · Доставка по Казахстану бесплатно</p>
+</div>
+
+<main id="top">
+
+<!-- ===== HERO ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__wall" aria-hidden="true">
+    <div class="wall" data-wall><div class="wall__rig" data-wall-rig></div></div>
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <p class="eyebrow">Aslan Parfum · магазин парфюма в Караганде</p>
+      <h1 class="hero__title" id="hero-title" data-lines>
+        <span class="ln">Парфюм,</span>
+        <span class="ln">который дарит</span>
+        <span class="ln"><span class="hl">воспоминания</span></span>
+      </h1>
+      <p class="hero__sub">Парфюмерия по мотивам мировых брендов · <b>30 мл от 15&nbsp;000&nbsp;₸</b> · Доставка по Казахстану бесплатно</p>
+      <ul class="hero__facts">
+        <li class="badge badge--promo"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Акция <span class="foil-text">2+1</span> на весь прайс</li>
+        <li class="badge"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Каждый день 10:00–20:00</li>
+      </ul>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#catalog">Смотреть каталог</a>
+        <a class="btn btn--ghost" href="#quiz">Подобрать аромат</a>
+        <a class="btn btn--wa" href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>Заказать в WhatsApp</a>
+      </div>
+      <a class="wb-link" href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb><span class="wb-chip">Wildberries</span><u>Мы есть на Wildberries — скидка −30%</u> →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПРЕИМУЩЕСТВА ===== -->
+<section class="perks" aria-label="Почему Aslan Parfum">
+  <ul class="wrap perks__list">
+    <li data-pull><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Турция и Швейцария</b><span>качество композиций</span></li>
+    <li data-pull><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><b>Стойкость 2–7 дней</b><span>на одежде</span></li>
+    <li data-pull><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><b>Доставка бесплатно</b><span>по всему Казахстану</span></li>
+    <li data-pull><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Гарантия качества</b><span>от Aslan Parfum</span></li>
+    <li data-pull><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><div><b>Акция 2+1</b><br><span>третий аромат — в подарок</span></div></li>
+  </ul>
+</section>
+
+<!-- ===== ФИРМЕННАЯ ПОЛКА ===== -->
+<section class="shelf" id="signature" aria-labelledby="shelf-title">
+  <div class="shelf__pin">
+    <div class="wrap shelf__head">
+      <div>
+        <p class="eyebrow eyebrow--light">Фирменная линейка</p>
+        <h2 class="h2" id="shelf-title" data-lines><span class="ln">Полка Aslan:</span> <span class="ln">ароматы по нашему рецепту</span></h2>
+        <p class="shelf__lead">Эксклюзивные ароматы по фирменному рецепту магазина · <b>30 мл · 18&nbsp;000&nbsp;₸</b></p>
+      </div>
+      <div class="shelf__side">
+        <p class="hint" data-hint><span class="hint__ic" aria-hidden="true">→</span><span data-hint-text>Свайпай · Нажми на коробку, чтобы перевернуть</span></p>
+        <div class="shelf__nav">
+          <button type="button" data-shelf-prev aria-label="Прокрутить полку назад">← Назад</button>
+          <button type="button" data-shelf-next aria-label="Прокрутить полку дальше">Дальше →</button>
+        </div>
+        <a class="skip" href="#catalog">Весь каталог ↓</a>
+      </div>
+    </div>
+    <div class="shelf__vp" data-shelf-vp>
+      <div class="shelf__track" data-shelf-track></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАТАЛОГ ===== -->
+<section class="sec catalog" id="catalog" aria-labelledby="cat-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">Каталог</p>
+      <h2 class="h2" id="cat-title" data-lines><span class="ln">Вся стена бутика —</span> <span class="ln">в твоём телефоне</span></h2>
+      <p class="sec__lead" data-cat-lead>106 ароматов по мотивам мировых брендов, все по 30 мл. Цена и кнопка — под каждой коробкой. Нажми на коробку, чтобы увидеть ноты.</p>
+    </header>
+    <div class="filters">
+      <div class="tabs" data-tabs aria-label="Категории"></div>
+      <div class="filters__row">
+        <label class="search">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="vh">Поиск по названию</span>
+          <input type="search" data-search placeholder="Найти аромат, например Sauvage" autocomplete="off" enterkeyhint="search">
+        </label>
+        <label class="sort">
+          <span class="vh">Сортировка</span>
+          <select data-sort>
+            <option value="def">Как в бутике</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="cat__count" data-count aria-live="polite"></p>
+    <div class="grid" data-grid></div>
+    <div class="cat__more"><button class="btn btn--ghost" type="button" data-more hidden>Показать ещё</button></div>
+    <noscript><p class="nojs">Каталог работает с включённым JavaScript. Напиши нам в WhatsApp: <a href="https://wa.me/77009459595">+7 700 945 95 95</a> — подскажем аромат и цену.</p></noscript>
+  </div>
+</section>
+
+<!-- ===== ПОДБОР АРОМАТА ===== -->
+<section class="sec quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">Подбор аромата</p>
+      <h2 class="h2" id="quiz-title" data-lines><span class="ln">Не знаешь, что выбрать?</span> <span class="ln">Ответь на 4 вопроса</span></h2>
+      <p class="sec__lead">Подберём 3 аромата из каталога за полминуты. Понравится — добавишь в корзину или спросишь консультанта.</p>
+    </header>
+    <div class="quiz__card" data-quiz data-pull>
+      <noscript><p>Подбор работает с JavaScript. Напиши нам в WhatsApp: <a href="https://wa.me/77009459595">+7 700 945 95 95</a> — подберём вручную.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ===== АКЦИЯ 2+1 ===== -->
+<!-- TODO(клиент): подтвердить правило 2+1 (самый недорогой из каждой тройки — бесплатно) -->
+<section class="promo" id="promo" aria-labelledby="promo-title">
+  <div class="wrap promo__in">
+    <div>
+      <p class="eyebrow">Акция на весь прайс</p>
+      <p class="promo__big" aria-hidden="true">2+1</p>
+      <h2 class="promo__h" id="promo-title" data-lines><span class="ln">Бери три аромата —</span> <span class="ln">плати за два</span></h2>
+      <p>Из каждых трёх ароматов в корзине самый недорогой — в подарок. Скидка считается сама, ничего вводить не нужно.</p>
+      <p class="promo__ex">Например: Creed Aventus 18&nbsp;000 + Dior Sauvage 15&nbsp;000 + Bleu de Chanel 15&nbsp;000 → <s>48&nbsp;000&nbsp;₸</s> <b>33&nbsp;000&nbsp;₸</b></p>
+      <a class="btn btn--primary" href="#catalog">Выбрать три аромата</a>
+    </div>
+    <div class="promo__boxes" aria-hidden="true" data-promo-boxes></div>
+  </div>
+</section>
+
+<!-- ===== КАК ЗАКАЗАТЬ ===== -->
+<section class="sec how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">Как заказать</p>
+      <h2 class="h2" id="how-title" data-lines><span class="ln">Три шага —</span> <span class="ln">и аромат едет к тебе</span></h2>
+    </header>
+    <ol class="steps">
+      <li data-pull><span class="steps__n">1</span><h3>Выбери ароматы</h3><p>Нажми «В корзину» под коробкой. Возьми три — один будет в подарок.</p></li>
+      <li data-pull><span class="steps__n">2</span><h3>Оформи корзину</h3><p>Укажи имя, телефон и город. Сумма и скидка 2+1 уже посчитаны.</p></li>
+      <li data-pull><span class="steps__n">3</span><h3>Подтверди в WhatsApp</h3><p>Заказ откроется в WhatsApp готовым сообщением — просто нажми «Отправить».</p></li>
+    </ol>
+    <div class="how__info">
+      <div class="info" data-pull><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div><b>Доставка бесплатно</b><p>По всему Казахстану — в любой город.</p></div></div>
+      <div class="info info--light" data-pull><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><div><b>Каждый день 10:00–20:00</b><p>Принимаем и подтверждаем заказы без выходных.</p></div></div>
+    </div>
+    <p class="how__wb"><span class="wb-chip">Wildberries</span><a href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb>Или закажи на Wildberries со скидкой −30% →</a></p>
+  </div>
+</section>
+
+<!-- ===== WILDBERRIES ===== -->
+<!-- TODO(клиент): сейчас ссылка ведёт на карточку одного товара. Спросить ссылку на весь магазин продавца на WB и заменить WB_URL в скрипте и href ниже -->
+<section class="wbsec" id="wb" aria-labelledby="wb-title">
+  <div class="wrap">
+    <div class="wbcard" data-pull>
+      <p class="wbcard__off" aria-hidden="true">−30%</p>
+      <div>
+        <span class="wb-chip">Wildberries</span>
+        <h2 class="h2" id="wb-title" style="margin-top:14px">Мы есть на Wildberries — скидка −30%</h2>
+        <p>Удобнее заказывать через маркетплейс? Открой Aslan Parfum на Wildberries и оформи заказ там.</p>
+        <div class="wbcard__btns" style="margin-top:18px">
+          <a class="btn btn--wb" href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb>Открыть на Wildberries</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<!-- ПЛЕЙСХОЛДЕРЫ: заменить на реальные отзывы покупателей (с разрешения) из Instagram клиента -->
+<section class="sec reviews" id="reviews" aria-labelledby="rev-title" style="padding-top:0">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">Отзывы</p>
+      <h2 class="h2" id="rev-title" data-lines><span class="ln">Что говорят</span> <span class="ln">покупатели</span></h2>
+    </header>
+    <div class="rev">
+      <article class="rev__card" data-pull><span class="rev__ph">Место для отзыва</span><span class="rev__q" aria-hidden="true">“</span><p>Здесь будет реальный отзыв покупателя из Instagram Aslan Parfum.</p><p class="rev__who">Имя покупателя</p></article>
+      <article class="rev__card" data-pull><span class="rev__ph">Место для отзыва</span><span class="rev__q" aria-hidden="true">“</span><p>Здесь будет реальный отзыв покупателя из Instagram Aslan Parfum.</p><p class="rev__who">Имя покупателя</p></article>
+      <article class="rev__card" data-pull><span class="rev__ph">Место для отзыва</span><span class="rev__q" aria-hidden="true">“</span><p>Здесь будет реальный отзыв покупателя из Instagram Aslan Parfum.</p><p class="rev__who">Имя покупателя</p></article>
+    </div>
+    <div class="rev__more"><a class="btn btn--ghost" href="https://www.instagram.com/aslan_parfum_krg/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Смотреть Instagram</a></div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section class="sec contacts" id="contacts" aria-labelledby="ct-title" style="padding-top:0">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow">Контакты</p>
+      <h2 class="h2" id="ct-title" data-lines><span class="ln">Приходи в бутик</span> <span class="ln">или пиши нам</span></h2>
+    </header>
+    <div class="ct">
+      <div class="ct__main" data-pull>
+        <!-- TODO(клиент): адрес бутика и точная ссылка на 2GIS -->
+        <span class="ph-note">Адрес уточняется</span>
+        <h3>Караганда, бутик Aslan Parfum</h3>
+        <p>Бутик с фирменными тёмно-синими коробками на полках. Точный адрес добавим совсем скоро — пока спроси его в WhatsApp.</p>
+        <div class="ct__btns">
+          <a class="btn btn--light" href="https://2gis.kz/karaganda" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Открыть в 2GIS</a>
+          <a class="btn btn--light" href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="route"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>Спросить адрес</a>
+        </div>
+      </div>
+      <ul class="ct__list" data-pull>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><div><small>WhatsApp для заказов</small><a href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello">+7 700 945 95 95</a></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/aslan_parfum_krg/" target="_blank" rel="noopener">@aslan_parfum_krg</a></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><div><small>Часы работы</small><b>Каждый день 10:00–20:00</b></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><div><small>Доставка</small><b>Бесплатно по всему Казахстану</b></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== ФУТЕР ===== -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <a class="logo" href="#top" aria-label="Aslan Parfum — наверх">
+          <span class="logo__mark"><svg aria-hidden="true"><use href="#i-lion"/></svg></span>
+          <span class="logo__txt"><b>ASLAN</b><small>PARFUM</small></span>
+        </a>
+        <p class="ftr__slogan">Парфюм, который дарит воспоминания</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#quiz">Подбор аромата</a></li>
+          <li><a href="#promo">Акция 2+1</a></li>
+          <li><a href="#how">Как заказать</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <ul>
+          <li><a href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello">WhatsApp: +7 700 945 95 95</a></li>
+          <li><a href="https://www.instagram.com/aslan_parfum_krg/" target="_blank" rel="noopener">Instagram @aslan_parfum_krg</a></li>
+          <li><a href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb><span class="wb-chip">Wildberries</span>скидка −30%</a></li>
+          <li><a href="#contacts">Караганда · 10:00–20:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__legal">
+      <!-- TODO(клиент): согласовать формулировку -->
+      <p>Ароматы созданы по мотивам известных композиций. Товарные знаки принадлежат их владельцам.</p>
+      <p>© 2026 Aslan Parfum, Караганда</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== НИЖНЯЯ ПАНЕЛЬ (телефон) ===== -->
+<div class="mbar">
+  <a class="mbar__wa" href="https://wa.me/77009459595" target="_blank" rel="noopener" data-wa="hello"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>WhatsApp</a>
+  <button class="mbar__cart" type="button" data-open-cart data-fly-target>Корзина <span class="cart-count" data-cart-count>0</span><span class="mbar__total" data-cart-total></span></button>
+</div>
+
+<!-- ===== КОРЗИНА ===== -->
+<div class="scrim" data-close-cart></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 id="cart-title">Корзина</h2>
+    <button class="x" type="button" data-close-cart>Закрыть ✕</button>
+  </div>
+  <div class="drawer__body">
+    <div class="cart-empty" data-cart-empty>
+      <div class="box3d" aria-hidden="true" data-empty-box></div>
+      <p>Корзина пока пуста. Выбери аромат на полке — цена и кнопка под каждой коробкой.</p>
+      <a class="btn btn--primary" href="#catalog" data-close-cart>Смотреть каталог</a>
+    </div>
+    <div data-cart-filled hidden>
+      <ul class="cart-list" data-cart-list></ul>
+      <p class="cart-hint" data-cart-hint aria-live="polite"></p>
+      <dl class="sum">
+        <dt>Сумма</dt><dd data-sum-sub>0 ₸</dd>
+        <dt>Скидка 2+1</dt><dd data-sum-disc>0 ₸</dd>
+        <dt class="sum__total">Итого</dt><dd data-sum-total>0 ₸</dd>
+      </dl>
+      <form class="order" data-order novalidate>
+        <h3>Оформление</h3>
+        <div class="fld">
+          <label for="o-name">Имя</label>
+          <input id="o-name" name="name" autocomplete="name" required maxlength="60">
+          <p class="fld__err" data-err="name"></p>
+        </div>
+        <div class="fld">
+          <label for="o-phone">Телефон</label>
+          <input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required maxlength="20">
+          <p class="fld__err" data-err="phone"></p>
+        </div>
+        <div class="fld">
+          <label for="o-city">Город</label>
+          <input id="o-city" name="city" autocomplete="address-level2" placeholder="Например, Караганда" required maxlength="60">
+          <p class="fld__err" data-err="city"></p>
+        </div>
+        <div class="fld">
+          <label for="o-addr">Адрес доставки <span>(необязательно)</span></label>
+          <input id="o-addr" name="address" autocomplete="street-address" maxlength="160">
+        </div>
+        <div class="fld">
+          <label for="o-comm">Комментарий <span>(необязательно)</span></label>
+          <textarea id="o-comm" name="comment" maxlength="400" placeholder="Например: упаковать в подарок"></textarea>
+        </div>
+        <!-- honeypot от спам-ботов: люди это поле не видят -->
+        <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn--order btn--block" type="submit"><span class="wa-dot"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>Заказать в WhatsApp</button>
+        <p class="order__note">Откроется WhatsApp с готовым сообщением — нажми «Отправить». Мы подтвердим заказ и доставку.</p>
+        <p class="order__ok" data-order-ok role="status"></p>
+      </form>
+    </div>
+    <a class="cart-wb" href="https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144" target="_blank" rel="noopener" data-wb>Удобнее на WB? <span class="wb-chip">Wildberries</span> Открыть на Wildberries</a>
+  </div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+(() => {
+'use strict';
+
+/* =============================================================
+   НАСТРОЙКИ
+   ============================================================= */
+// TODO(клиент): подтвердить номер WhatsApp (взят с их текущего сайта)
+const WA_PHONE = '77009459595';
+// TODO(клиент): это карточка одного товара. Спросить ссылку на весь магазин продавца на WB и заменить
+const WB_URL = 'https://www.wildberries.kz/catalog/679317671/detail.aspx?size=915383144';
+const CART_KEY = 'aslan_cart_v1';
+
+/* =============================================================
+   ДАННЫЕ: ПРАЙС (все по 30 мл)
+   TODO(клиент): прайс взят из старой сторис (~74 недели) — подтвердить ВСЕ цены.
+   notes — ноты композиции по открытым описаниям оригиналов (без утверждений, что это оригинал).
+           Пусто = ноты не знаем, на сайте будет «подскажет консультант».
+   tags  — для подбора: fresh/sweet/woody/spicy · warm (весна-лето) / cold (осень-зима) · day/evening/special.
+   TODO(клиент): проверить ноты и теги с консультантом магазина.
+   ============================================================= */
+const RAW = {
+  // Фирменные: в прайсе нот нет; теги и пол — предположение по названию. TODO(клиент): получить описание каждого
+  s: [
+    ['Ice Borz', 18000, '', 'm fresh warm day'],
+    ['Kazakh Borz', 18000, '', 'm woody spicy cold evening'],
+    ['Chechen Borz', 18000, '', 'm spicy woody cold evening special'],
+    ['Golden Borz', 18000, '', 'm sweet woody cold special'],
+    ['Classic Borz', 18000, '', 'm woody fresh day'],
+    ['Creed Ice', 18000, '', 'm fresh warm day'],
+    ['Creed Premium', 18000, '', 'm fresh woody special'],
+    ['Creed Feromon', 18000, '', 'm sweet woody evening'],
+    ["Louis Vuitton L'Immensite Ice", 18000, '', 'm fresh warm day']
+  ],
+  m: [
+    ["Louis Vuitton L'Immensite", 20000, 'грейпфрут, имбирь, амбра, лабданум', 'fresh warm day'],
+    ['Louis Vuitton Meteor', 20000, 'бергамот, мандарин, перец, ветивер', 'fresh day'],
+    ['Louis Vuitton Imagination', 25000, 'цитрон, чёрный чай, амброксан, гваяк', 'fresh woody day special'],
+    ['Bvlgari Tygar', 20000, 'грейпфрут, амбра, древесные ноты', 'fresh warm day'],
+    ['Roja Elysium', 20000, 'грейпфрут, лимон, ветивер, амбра', 'fresh warm day special'],
+    ['Troynoy Metis', 15000, '', 'woody spicy cold evening'],
+    ['Yves Saint Laurent Y EDP', 18000, 'яблоко, имбирь, шалфей, бобы тонка', 'fresh sweet evening'],
+    ['Dior Sauvage', 15000, 'бергамот, перец, лаванда, амброксан', 'fresh spicy day'],
+    ['Creed Aventus', 18000, 'ананас, бергамот, берёза, мускус', 'fresh woody special'],
+    ['Creed Aventus Black', 18000, '', 'woody fresh cold evening'],
+    ['Creed Viking', 15000, 'бергамот, розовый перец, мята, сандал', 'spicy fresh evening'],
+    ['Lacoste White Blanc 12.12', 15000, 'грейпфрут, розмарин, кардамон, кедр', 'fresh warm day'],
+    ['Paco Rabanne Invictus', 15000, 'грейпфрут, морские ноты, лавр, амбра', 'fresh warm day'],
+    ['Ajmal Amber Wood', 15000, 'амбра, древесные ноты, пачули', 'woody cold evening'],
+    ['Bleu de Chanel', 15000, 'грейпфрут, имбирь, ладан, сандал', 'fresh woody day special'],
+    ['Chanel Allure Homme Sport', 15000, 'апельсин, морские ноты, белый мускус, бобы тонка', 'fresh warm day'],
+    ['Armani Aqua di Gio', 15000, 'морские ноты, бергамот, жасмин, пачули', 'fresh warm day'],
+    ['Afnan Tribute', 15000, '', 'woody cold evening'],
+    ['Versace Eros', 15000, 'мята, зелёное яблоко, бобы тонка, ваниль', 'sweet fresh cold evening'],
+    ['Versace Fraiche', 15000, 'лимон, розовое дерево, кедр, мускус', 'fresh warm day'],
+    ['Roja Oligarch', 15000, '', 'woody spicy cold special'],
+    ["YSL L'Homme", 15000, 'имбирь, бергамот, кедр, ветивер', 'fresh woody day'],
+    ['Jean Paul Gaultier Elixir', 15000, 'лаванда, мёд, бобы тонка, бензоин', 'sweet spicy cold evening'],
+    ["Terre d'Hermes", 15000, 'апельсин, грейпфрут, перец, ветивер', 'woody fresh day'],
+    ['Amouage Reflection Man', 15000, 'розмарин, нероли, жасмин, сандал', 'fresh woody special'],
+    ['Antonio Banderas', 15000, '', 'fresh day']
+  ],
+  f: [
+    ["Victoria's Secret Scandalous", 15000, '', 'sweet evening'],
+    ["Victoria's Secret Bombshell", 15000, 'маракуйя, пион, ванильная орхидея', 'sweet fresh warm day'],
+    ["Victoria's Secret Romantic", 15000, '', 'sweet fresh day'],
+    ['Kilian Good Girl', 15000, 'жасмин, тубероза, роза', 'sweet evening special'],
+    ['Armani Si', 15000, 'чёрная смородина, роза, ваниль, пачули', 'sweet cold evening'],
+    ['Hugo Boss Woman', 15000, '', 'fresh day'],
+    ['Givenchy Ange ou Demon', 15000, '', 'sweet spicy cold evening'],
+    ['YSL Black Opium', 18000, 'кофе, ваниль, белые цветы, груша', 'sweet cold evening'],
+    ["Eclat d'Arpege Lanvin", 15000, 'сирень, зелёный чай, пион, мускус', 'fresh warm day'],
+    ['Dolce & Gabbana Imperatrice', 15000, 'киви, арбуз, ревень, мускус', 'fresh sweet warm day'],
+    ['Tom Ford Cherry Smoke', 15000, 'вишня, шафран, кожа, дымные ноты', 'sweet spicy cold evening'],
+    ['Delina Exclusif', 15000, 'личи, роза, уд, ваниль', 'sweet cold evening special'],
+    ['YSL Elle', 15000, '', 'sweet day']
+  ],
+  u: [
+    ['Louis Vuitton Symphony', 20000, 'грейпфрут, имбирь, бергамот', 'fresh warm day'],
+    ['Louis Vuitton Pacific Chill', 20000, 'мята, цитрусы, абрикос', 'fresh warm day'],
+    ['Louis Vuitton Afternoon Swim', 20000, 'апельсин, мандарин, бергамот, амбра', 'fresh warm day'],
+    ['Louis Vuitton Ombre Nomade', 18000, 'уд, малина, ладан, роза', 'woody spicy cold evening special'],
+    ['Louis Vuitton On the Beach', 20000, 'юдзу, нероли, розовый перец', 'fresh warm day'],
+    ['Boadicea the Victorious Hanuman', 18000, '', 'spicy woody cold evening'],
+    ['Boadicea the Victorious Aurica', 18000, '', 'sweet fresh warm day'],
+    ['Boadicea the Victorious Heroine', 15000, '', 'woody spicy evening'],
+    ['Boadicea the Victorious Angelic', 15000, '', 'sweet day'],
+    ['Boadicea the Victorious Tiger', 15000, '', 'spicy woody cold evening'],
+    ['Boadicea the Victorious Green Sapphire', 15000, '', 'fresh spicy day'],
+    ['Boadicea the Victorious Solar', 15000, '', 'fresh warm day'],
+    ['Boadicea the Victorious Sadu', 15000, '', 'woody cold special'],
+    ['Ormonde Jayne Montabaco', 20000, 'табак, кардамон, амбра, кожа', 'spicy woody cold evening'],
+    ['Ex Nihilo Blue Talisman', 18000, 'груша, бергамот, мускус, амбра', 'fresh sweet day'],
+    ['Orto Parisi Megamare', 18000, 'морские ноты, водоросли, амброксан', 'fresh warm special'],
+    ['Tom Ford Ombre Leather', 15000, 'кожа, кардамон, жасмин, пачули', 'woody spicy cold evening'],
+    ['Tom Ford Oud Wood', 15000, 'уд, сандал, кардамон, ваниль', 'woody cold evening special'],
+    ['Tom Ford Lost Cherry', 15000, 'вишня, горький миндаль, ликёр, бобы тонка', 'sweet cold evening'],
+    ['Tom Ford Tobacco Vanille', 15000, 'табак, ваниль, специи, какао', 'sweet spicy cold evening special'],
+    ['Tom Ford Bitter Peach', 15000, 'персик, кардамон, ром, ваниль', 'sweet evening'],
+    ['Tom Ford Black Orchid', 15000, 'чёрная орхидея, трюфель, пачули, ваниль', 'sweet spicy cold evening special'],
+    ['Tom Ford Vanilla Sex', 15000, 'ваниль, миндаль, сандал', 'sweet cold evening'],
+    ['Tom Ford Mandarino di Amalfi', 15000, 'мандарин, базилик, мята, лимон', 'fresh warm day'],
+    ['Tom Ford Soleil Neige', 15000, 'мандарин, бергамот, жасмин, ваниль', 'fresh sweet day'],
+    ['Marc-Antoine Barrois Ganymede', 20000, 'мандарин, шафран, фиалка, иммортель', 'spicy woody special'],
+    ['Marc-Antoine Barrois Tilia', 18000, 'липовый цвет, мускус', 'fresh warm day'],
+    ['Tiziana Terenzi Kirke', 15000, 'маракуйя, персик, малина, мускус', 'sweet fresh warm day'],
+    ["HFC Devil's Intrigue", 15000, '', 'sweet evening'],
+    ['HFC Divine Blossom', 18000, '', 'fresh day'],
+    ['Molecule 02', 15000, 'амброксан', 'woody fresh day'],
+    ['Nejma 7', 15000, '', 'sweet evening'],
+    ['Amouage Guidance', 20000, 'груша, фундук, ладан, роза', 'sweet woody evening special'],
+    ['Arabian Oud Madawi', 15000, '', 'sweet fresh day'],
+    ['Arabian Oud Madawi Gold', 15000, '', 'sweet evening'],
+    ['Nasomatto Black Afgano', 15000, 'каннабис, уд, кофе, ладан', 'woody spicy cold evening'],
+    ['Creed Silver', 15000, 'бергамот, чёрная смородина, зелёный чай, мускус', 'fresh warm day'],
+    ['Baccarat 540', 15000, 'шафран, жасмин, амбра, кедр', 'sweet woody special'],
+    ['Initio Side Effect', 15000, 'ром, табак, ваниль, корица', 'sweet spicy cold evening'],
+    ['Parfums de Marly Layton', 18000, 'яблоко, лаванда, ваниль, кардамон', 'sweet spicy cold evening'],
+    ['Initio Oud for Greatness', 20000, 'уд, шафран, мускатный орех, лаванда', 'woody spicy cold special'],
+    ['Sospiro Erba Pura', 15000, 'апельсин, фрукты, белый мускус, амбра', 'sweet fresh day'],
+    ['Sospiro Accento', 15000, '', 'sweet evening'],
+    ['Zielinski Vanilla Blend', 15000, 'ваниль', 'sweet cold evening'],
+    ['Zielinski Black Pepper', 15000, 'чёрный перец', 'spicy woody evening'],
+    ['Bois Imperial Essential Parfums', 15000, 'базилик, ветивер, пачули', 'woody fresh day'],
+    ['Kilian Black Phantom Memento Mori', 15000, 'ром, кофе, тёмный шоколад', 'sweet cold evening'],
+    ['Mancera Cedrat Boise', 15000, 'цитрон, чёрная смородина, кожа, сандал', 'fresh woody day'],
+    ['Armani SWY Absolutely', 15000, '', 'sweet woody cold evening'],
+    ['Lattafa Khamrah', 15000, 'финики, корица, пралине, ваниль', 'sweet spicy cold evening'],
+    ['Fleur Narcotique', 15000, 'личи, пион, жасмин, мускус', 'fresh sweet warm day'],
+    ['Lucky Wish Anna Sui (Soblazn)', 15000, '', 'sweet day'],
+    ['Zam Zam Ice', 15000, '', 'fresh warm day'],
+    ['Thomas Kosmala №4', 15000, 'цитрусы, амбра, мускус', 'fresh day'],
+    ['Roja Isola Blu', 15000, '', 'fresh warm day'],
+    ['Kilian Old Fashioned', 15000, '', 'woody sweet cold evening'],
+    ['Mango Skin', 15000, '', 'sweet fresh warm day'],
+    ['Maison Crivelli Oud Maracuja', 25000, 'маракуйя, уд, шафран', 'sweet woody special']
+  ]
+};
+
+const CAT = {
+  s: { one: 'Фирменный', many: 'Фирменные' },
+  m: { one: 'Мужской', many: 'Мужские' },
+  f: { one: 'Женский', many: 'Женские' },
+  u: { one: 'Универсальный', many: 'Универсальные' }
+};
+const CAT_ORDER = ['s', 'm', 'f', 'u'];
+const TINT = {
+  s: 'var(--foil)',
+  m: 'linear-gradient(180deg,#A5BEEA,#7E9BD6)',
+  f: 'linear-gradient(180deg,#E0CAEE,#C4A7DE)',
+  u: 'linear-gradient(180deg,#B2DDD6,#87C0B7)'
+};
+
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PRODUCTS = [];
+const BY_ID = Object.create(null);
+CAT_ORDER.forEach(cat => {
+  RAW[cat].forEach(([name, price, notes, tags], i) => {
+    let tagList = tags.split(' ').filter(Boolean);
+    let gender = cat;
+    if (cat === 's') { gender = tagList[0]; tagList = tagList.slice(1); }
+    let id = cat + '-' + slug(name);
+    if (BY_ID[id]) id += '-' + i;
+    const p = {
+      id, name, category: cat, price, volume: 30,
+      notes: notes ? notes.split(',').map(t => t.trim()) : [],
+      tags: tagList, gender, order: PRODUCTS.length
+    };
+    PRODUCTS.push(p);
+    BY_ID[id] = p;
+  });
+});
+
+/* =============================================================
+   УТИЛИТЫ
+   ============================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const NS = 'http://www.w3.org/2000/svg';
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
+const reduced = () => RM.matches;
+
+const group = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const money = n => group(n) + ' ₸';
+const moneyPlain = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'style') el.setAttribute('style', v);
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+function icon(id, cls) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('class', cls || 'ic');
+  s.setAttribute('aria-hidden', 'true');
+  const u = document.createElementNS(NS, 'use');
+  u.setAttribute('href', '#' + id);
+  s.append(u);
+  return s;
+}
+const waLink = text => 'https://wa.me/' + WA_PHONE + (text ? '?text=' + encodeURIComponent(text) : '');
+function openExternal(url) {
+  const a = h('a', { href: url, target: '_blank', rel: 'noopener' });
+  document.body.append(a); a.click(); a.remove();
+}
+
+/* =============================================================
+   3D-КОРОБКА
+   ============================================================= */
+function boxEl(p, opt = {}) {
+  const { mini = false, flippable = true } = opt;
+  const front = h('div', { class: 'f f--front' },
+    h('span', { class: 'f__frame' }),
+    h('span', { class: 'f__emb' }, icon('i-lion', '')),
+    h('span', { class: 'f__brand', text: 'ASLAN PARFUM' }),
+    h('span', { class: 'f__name', text: p.name }),
+    mini ? null : h('span', { class: 'f__price', text: '30 ml · ' + money(p.price) }),
+    h('span', { class: 'f__sheen' })
+  );
+  const faces = [front];
+  if (!mini) {
+    faces.push(h('div', { class: 'f f--back' },
+      h('span', { class: 'f__cat', text: CAT[p.category].one + ' · 30 мл' }),
+      h('span', { class: 'f__bname', text: p.name }),
+      p.notes.length
+        ? [h('span', { class: 'f__nlabel', text: 'Ноты' }), h('span', { class: 'f__notes', text: p.notes.join(' · ') })]
+        : h('span', { class: 'f__notes f__notes--na', text: 'Ноты подскажет консультант в WhatsApp' }),
+      h('span', { class: 'f__bprice', text: money(p.price) }),
+      h('button', { class: 'f__take', type: 'button', 'data-add': p.id, tabindex: '-1', text: 'Взять с полки' })
+    ));
+  } else {
+    faces.push(h('div', { class: 'f f--back' }));
+  }
+  faces.push(
+    h('div', { class: 'f f--r' }, h('span', { class: 'f__ribbon' }), h('span', { class: 'f__spine', text: p.name })),
+    h('div', { class: 'f f--l' }, h('span', { class: 'f__ribbon' }), h('span', { class: 'f__spine', text: 'Aslan Parfum' })),
+    h('div', { class: 'f f--t' }),
+    h('div', { class: 'f f--b' })
+  );
+  const attrs = { class: 'box3d', style: '--tint:' + TINT[p.category] };
+  if (flippable) Object.assign(attrs, {
+    'data-flip': '', tabindex: '0', role: 'button', 'aria-pressed': 'false',
+    'aria-label': 'Перевернуть коробку ' + p.name + ' — ноты и подробности'
+  });
+  else attrs['aria-hidden'] = 'true';
+  return h('div', attrs, h('div', { class: 'box3d__body' }, faces));
+}
+
+function cardEl(p, i) {
+  return h('article', { class: 'card', 'data-id': p.id, 'data-pull': '', style: '--i:' + (i % 12) },
+    h('div', { class: 'card__stage' }, boxEl(p)),
+    h('div', { class: 'card__plank', 'aria-hidden': 'true' }),
+    h('div', { class: 'tag' },
+      h('p', { class: 'tag__cat', text: CAT[p.category].one + ' · 30 мл' }),
+      h('h3', { class: 'tag__name', text: p.name }),
+      h('span', { class: 'tag__price', text: money(p.price) }),
+      h('button', { class: 'btn-add', type: 'button', 'data-add': p.id, 'aria-label': 'В корзину: ' + p.name }, icon('i-plus'), 'В корзину')
+    )
+  );
+}
+
+/* наклон за курсором + блик (ПК) */
+function bindTilt(root) {
+  root.addEventListener('pointermove', e => {
+    if (!HOVER.matches || reduced() || e.pointerType !== 'mouse') return;
+    const box = e.target.closest('.box3d[data-flip]');
+    if (!box) return;
+    const r = box.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    box.style.setProperty('--ry', (x * 18).toFixed(2) + 'deg');
+    box.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
+    box.style.setProperty('--sx', (x * 55 - 10).toFixed(1) + '%');
+  });
+  root.addEventListener('pointerout', e => {
+    const box = e.target.closest('.box3d[data-flip]');
+    if (!box || box.contains(e.relatedTarget)) return;
+    box.style.removeProperty('--ry');
+    box.style.removeProperty('--rx');
+    box.style.removeProperty('--sx');
+  });
+}
+
+function setFlip(box, on) {
+  box.classList.toggle('is-flipped', on);
+  box.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const take = box.querySelector('.f__take');
+  if (take) take.tabIndex = on ? 0 : -1;
+}
+
+/* =============================================================
+   КОРЗИНА + ЛОГИКА 2+1
+   TODO(клиент): подтвердить правило — «в каждой тройке единиц самый дешёвый бесплатно»
+   ============================================================= */
+let cart = loadCart();
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+    const out = {};
+    if (raw && typeof raw === 'object') for (const id of Object.keys(raw)) {
+      const q = raw[id];
+      if (BY_ID[id] && Number.isInteger(q) && q > 0) out[id] = Math.min(q, 99);
+    }
+    return out;
+  } catch (e) { return {}; }
+}
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* приватный режим */ } }
+
+function calcCart() {
+  const units = [];
+  for (const id of Object.keys(cart)) for (let i = 0; i < cart[id]; i++) units.push(BY_ID[id]);
+  units.sort((a, b) => b.price - a.price);
+  const free = {};
+  let discount = 0;
+  units.forEach((p, i) => { if (i % 3 === 2) { free[p.id] = (free[p.id] || 0) + 1; discount += p.price; } });
+  const subtotal = units.reduce((s, p) => s + p.price, 0);
+  const lines = Object.keys(cart).map(id => ({ p: BY_ID[id], qty: cart[id], free: free[id] || 0 }));
+  return { count: units.length, subtotal, discount, total: subtotal - discount, lines };
+}
+
+function addToCart(id, fromBox) {
+  if (!BY_ID[id]) return;
+  cart[id] = Math.min((cart[id] || 0) + 1, 99);
+  saveCart();
+  // корзина обновляется сразу (надёжно), а счётчик «подпрыгивает», когда коробка долетела
+  renderCart();
+  if (fromBox && !reduced()) flyToCart(fromBox, bumpCounters);
+}
+function setQty(id, q) {
+  if (q <= 0) delete cart[id]; else cart[id] = Math.min(q, 99);
+  saveCart(); renderCart();
+}
+
+function bumpCounters() {
+  if (reduced()) return;
+  $$('[data-cart-count]').forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
+}
+
+/* полёт коробки в корзину (FLIP по дуге) */
+function flyToCart(box, done) {
+  const target = $$('[data-fly-target]').find(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && el.offsetParent !== null);
+  if (!target || !box.animate) { done(); return; }
+  const r = box.getBoundingClientRect();
+  const t = target.getBoundingClientRect();
+  const cs = getComputedStyle(box);
+  const clone = box.cloneNode(true);
+  clone.classList.remove('is-flipped');
+  clone.classList.add('box3d--fly');
+  clone.removeAttribute('tabindex'); clone.removeAttribute('role'); clone.removeAttribute('data-flip');
+  clone.setAttribute('aria-hidden', 'true');
+  ['--w', '--h', '--d'].forEach(v => clone.style.setProperty(v, cs.getPropertyValue(v)));
+  clone.style.removeProperty('--rx'); clone.style.removeProperty('--ry');
+  clone.style.left = r.left + 'px'; clone.style.top = r.top + 'px';
+  document.body.append(clone);
+  const dx = (t.left + t.width / 2) - (r.left + r.width / 2);
+  const dy = (t.top + t.height / 2) - (r.top + r.height / 2);
+  const lift = Math.min(dy, 0) - 110;
+  const anim = clone.animate([
+    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+    { transform: `translate(${dx * 0.45}px, ${lift * 0.85 + dy * 0.2}px) scale(.78) rotate(-8deg)`, opacity: 1, offset: 0.45 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.14) rotate(-18deg)`, opacity: 0.35 }
+  ], { duration: 880, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+  const body = clone.querySelector('.box3d__body');
+  if (body) body.animate([
+    { transform: 'rotateX(-9deg) rotateY(-26deg)' },
+    { transform: 'rotateX(-24deg) rotateY(-150deg)' }
+  ], { duration: 880, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+  let finished = false;
+  const finish = () => { if (finished) return; finished = true; clone.remove(); done(); };
+  anim.onfinish = finish;
+  setTimeout(finish, 1600); // страховка, если вкладка в фоне и анимация не доиграла
+}
+
+function renderCart() {
+  const c = calcCart();
+  $$('[data-cart-count]').forEach(el => { el.textContent = String(c.count); });
+  $$('[data-cart-total]').forEach(el => { el.textContent = c.count ? '· ' + money(c.total) : ''; });
+  $$('[data-open-cart]').forEach(el => {
+    if (el.classList.contains('cart-btn')) el.setAttribute('aria-label', 'Открыть корзину, товаров: ' + c.count);
+  });
+  const empty = $('[data-cart-empty]'), filled = $('[data-cart-filled]');
+  empty.hidden = c.count > 0;
+  filled.hidden = c.count === 0;
+  const list = $('[data-cart-list]');
+  list.replaceChildren(...c.lines.map(({ p, qty, free }) => {
+    const paid = qty - free;
+    return h('li', { class: 'ci' },
+      h('span', { class: 'ci__box', 'aria-hidden': 'true' }, icon('i-lion', '')),
+      h('div', {},
+        h('p', { class: 'ci__name', text: p.name }),
+        h('p', { class: 'ci__meta', text: '30 мл · ' + money(p.price) }),
+        free ? h('p', { class: 'ci__gift', text: '🎁 Бесплатно по 2+1' + (qty > 1 ? ' (' + free + ' шт.)' : '') }) : null
+      ),
+      h('div', { class: 'ci__right' },
+        h('div', { class: 'qty' },
+          h('button', { type: 'button', 'aria-label': 'Убрать одну штуку: ' + p.name, 'data-qty': '-1', 'data-id': p.id, text: '−' }),
+          h('span', { text: String(qty), 'aria-label': 'Количество' }),
+          h('button', { type: 'button', 'aria-label': 'Добавить ещё одну: ' + p.name, 'data-qty': '1', 'data-id': p.id, text: '+' })
+        ),
+        h('span', { class: 'ci__sum', text: money(paid * p.price) }),
+        h('button', { class: 'ci__del', type: 'button', 'data-del': p.id, text: 'Удалить' })
+      )
+    );
+  }));
+  const rest = c.count % 3;
+  let hint = '';
+  if (c.count === 1) hint = 'Добавь ещё два аромата — третий будет в подарок 🎁';
+  else if (rest === 2) hint = 'Добавь ещё один аромат — он будет в подарок 🎁';
+  else if (rest === 1) hint = 'Акция 2+1 работает: добавь ещё два — и снова один в подарок';
+  else if (c.count >= 3) hint = '🎁 Акция 2+1 применена: ' + (c.count / 3) + ' ' + plural(c.count / 3, 'аромат', 'аромата', 'ароматов') + ' в подарок';
+  $('[data-cart-hint]').textContent = hint;
+  $('[data-sum-sub]').textContent = money(c.subtotal);
+  $('[data-sum-disc]').textContent = c.discount ? '−' + money(c.discount) : money(0);
+  $('[data-sum-total]').textContent = money(c.total);
+}
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+  return many;
+}
+
+/* ---------- заказ: собрать → отправить ---------- */
+function buildOrder(form) {
+  const c = calcCart();
+  const fd = new FormData(form);
+  const val = k => String(fd.get(k) || '').trim();
+  return {
+    items: c.lines.map(l => ({ id: l.p.id, name: l.p.name, qty: l.qty, price: l.p.price, free: l.free, sum: (l.qty - l.free) * l.p.price })),
+    subtotal: c.subtotal, discount: c.discount, total: c.total,
+    customer: { name: val('name'), phone: val('phone'), city: val('city'), address: val('address'), comment: val('comment') },
+    createdAt: new Date().toISOString(),
+    source: 'site'
+  };
+}
+function orderText(o) {
+  const L = ['Здравствуйте! Заказ с сайта Aslan Parfum:', ''];
+  o.items.forEach((it, i) => {
+    L.push(`${i + 1}. ${it.name} (30 мл) × ${it.qty} — ${moneyPlain(it.price * it.qty)}` + (it.free ? ` (🎁 ${it.free} шт. бесплатно по 2+1)` : ''));
+  });
+  L.push('', 'Сумма: ' + moneyPlain(o.subtotal));
+  if (o.discount) L.push('Скидка 2+1: −' + moneyPlain(o.discount));
+  L.push('Итого: ' + moneyPlain(o.total), '');
+  L.push('Имя: ' + o.customer.name, 'Телефон: ' + o.customer.phone, 'Город: ' + o.customer.city);
+  if (o.customer.address) L.push('Адрес: ' + o.customer.address);
+  if (o.customer.comment) L.push('Комментарий: ' + o.customer.comment);
+  return L.join('\n');
+}
+/* Сейчас заказ уходит в WhatsApp. Позже здесь можно отправлять order в базу данных
+   (fetch POST на сервер) — интерфейс корзины менять не придётся. */
+function sendOrder(order) {
+  openExternal(waLink(orderText(order)));
+  return Promise.resolve({ ok: true, channel: 'whatsapp' });
+}
+function validate(form) {
+  const errs = {};
+  const name = form.name.value.trim();
+  const phoneDigits = form.phone.value.replace(/\D/g, '');
+  const city = form.city.value.trim();
+  if (name.length < 2) errs.name = 'Напиши, как к тебе обращаться';
+  if (phoneDigits.length < 10 || phoneDigits.length > 12) errs.phone = 'Проверь номер: нужно 10–11 цифр, например +7 700 000 00 00';
+  if (city.length < 2) errs.city = 'Укажи город доставки';
+  ['name', 'phone', 'city'].forEach(k => {
+    form[k].setAttribute('aria-invalid', errs[k] ? 'true' : 'false');
+    $('[data-err="' + k + '"]', form).textContent = errs[k] || '';
+  });
+  const first = ['name', 'phone', 'city'].find(k => errs[k]);
+  if (first) form[first].focus();
+  return !first;
+}
+
+/* =============================================================
+   ОТКРЫТИЕ/ЗАКРЫТИЕ: корзина, меню
+   ============================================================= */
+let lastFocus = null;
+function openCart() {
+  lastFocus = document.activeElement;
+  document.documentElement.classList.add('cart-open');
+  $('#cart').setAttribute('aria-hidden', 'false');
+  setTimeout(() => $('#cart .x').focus({ preventScroll: true }), 60);
+}
+function closeCart() {
+  document.documentElement.classList.remove('cart-open');
+  $('#cart').setAttribute('aria-hidden', 'true');
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+function openMenu() {
+  lastFocus = document.activeElement;
+  document.documentElement.classList.add('menu-open');
+  $('#menu').setAttribute('aria-hidden', 'false');
+  $('[data-open-menu]').setAttribute('aria-expanded', 'true');
+  setTimeout(() => $('.menu__close').focus({ preventScroll: true }), 60);
+}
+function closeMenu(restore = true) {
+  document.documentElement.classList.remove('menu-open');
+  $('#menu').setAttribute('aria-hidden', 'true');
+  $('[data-open-menu]').setAttribute('aria-expanded', 'false');
+  if (restore && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
+/* =============================================================
+   КАТАЛОГ
+   ============================================================= */
+const catState = { cat: 'all', q: '', sort: 'def', shown: 0 };
+const pageSize = () => (window.innerWidth >= 1200 ? 15 : window.innerWidth >= 960 ? 12 : window.innerWidth >= 640 ? 12 : 10);
+const norm = s => s.toLowerCase().replace(/[’'`´]/g, '').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+
+function filtered() {
+  const q = norm(catState.q);
+  let list = PRODUCTS.filter(p => (catState.cat === 'all' || p.category === catState.cat) && (!q || norm(p.name).includes(q)));
+  if (catState.sort === 'asc') list = list.slice().sort((a, b) => a.price - b.price || a.order - b.order);
+  if (catState.sort === 'desc') list = list.slice().sort((a, b) => b.price - a.price || a.order - b.order);
+  return list;
+}
+function renderTabs() {
+  const tabs = $('[data-tabs]');
+  const defs = [['all', 'Все', PRODUCTS.length], ['m', 'Мужские'], ['f', 'Женские'], ['u', 'Универсальные'], ['s', 'Фирменные']];
+  tabs.replaceChildren(...defs.map(([key, label, n]) => {
+    const count = n != null ? n : PRODUCTS.filter(p => p.category === key).length;
+    return h('button', { class: 'tab', type: 'button', 'data-cat': key, 'aria-pressed': String(catState.cat === key) }, label, h('small', { text: String(count) }));
+  }));
+}
+function renderCatalog(reset = true) {
+  const grid = $('[data-grid]');
+  const list = filtered();
+  if (reset) { catState.shown = 0; grid.replaceChildren(); }
+  const from = catState.shown;
+  const to = Math.min(list.length, from + pageSize());
+  if (!list.length) {
+    const q = catState.q.trim();
+    grid.replaceChildren(h('div', { class: 'cat__empty' },
+      h('p', { text: q ? 'Не нашли «' + q + '». Напиши нам — подскажем похожий аромат.' : 'В этой категории пока пусто.' }),
+      h('a', { class: 'btn btn--primary', href: waLink('Здравствуйте! Ищу аромат «' + q + '» — есть у вас?'), target: '_blank', rel: 'noopener' }, 'Спросить в WhatsApp')
+    ));
+  } else {
+    const frag = document.createDocumentFragment();
+    list.slice(from, to).forEach((p, i) => frag.append(cardEl(p, i)));
+    grid.append(frag);
+    observeReveal(grid);
+  }
+  catState.shown = to;
+  const more = $('[data-more]');
+  const left = list.length - to;
+  more.hidden = left <= 0;
+  more.textContent = 'Показать ещё ' + Math.min(left, pageSize()) + ' · осталось ' + left;
+  $('[data-count]').textContent = list.length ? 'Показано ' + to + ' из ' + list.length : '';
+}
+
+/* =============================================================
+   ФИРМЕННАЯ ПОЛКА
+   ============================================================= */
+function renderShelf() {
+  const track = $('[data-shelf-track]');
+  const list = PRODUCTS.filter(p => p.category === 's');
+  track.replaceChildren(...list.map((p, i) => cardEl(p, i)));
+}
+let shelfPinned = false;
+function hintText() {
+  if (shelfPinned) return 'Листай вниз — полка поедет · Наведи, чтобы перевернуть';
+  if (HOVER.matches) return 'Листай → · Наведи, чтобы перевернуть';
+  return 'Свайпай · Нажми на коробку, чтобы перевернуть';
+}
+let hintGone = false;
+function hideHint() {
+  if (hintGone) return;
+  hintGone = true;
+  const el = $('[data-hint]');
+  if (el) el.classList.add('is-gone');
+}
+function initShelfPin() {
+  const sec = $('#signature'), vp = $('[data-shelf-vp]'), track = $('[data-shelf-track]');
+  $('[data-hint-text]').textContent = hintText();
+  vp.addEventListener('scroll', () => { if (vp.scrollLeft > 30) hideHint(); }, { passive: true });
+  const step = () => Math.max(220, vp.clientWidth * 0.7);
+  $('[data-shelf-prev]').addEventListener('click', () => { vp.scrollBy({ left: -step(), behavior: reduced() ? 'auto' : 'smooth' }); hideHint(); });
+  $('[data-shelf-next]').addEventListener('click', () => { vp.scrollBy({ left: step(), behavior: reduced() ? 'auto' : 'smooth' }); hideHint(); });
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px) and (min-height: 680px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
+    sec.classList.add('is-pinned');
+    vp.scrollLeft = 0;
+    const dist = () => Math.max(0, track.scrollWidth - vp.clientWidth);
+    if (dist() < 60) { sec.classList.remove('is-pinned'); return; }
+    shelfPinned = true;
+    $('[data-hint-text]').textContent = hintText();
+    const tween = gsap.to(track, {
+      x: () => -dist(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: sec,
+        start: 'top top',
+        end: () => '+=' + Math.round(dist() * 0.85),
+        pin: true,
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate: self => { if (self.progress > 0.04) hideHint(); }
+      }
+    });
+    return () => {
+      tween.kill();
+      gsap.set(track, { clearProps: 'transform' });
+      sec.classList.remove('is-pinned');
+      shelfPinned = false;
+      $('[data-hint-text]').textContent = hintText();
+    };
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+
+/* =============================================================
+   HERO: стена коробок + параллакс
+   ============================================================= */
+function renderWall() {
+  const rig = $('[data-wall-rig]');
+  if (!rig) return;
+  const mobile = window.innerWidth < 640;
+  const W = window.innerWidth, H = window.innerHeight;
+  const k = mobile ? 0.6 : W < 1024 ? 0.78
+    : Math.max(0.72, Math.min(1.3, (W * 0.52) / 700, (H - 240) / 760));
+  const pick = ['Ice Borz', 'Dior Sauvage', 'Tom Ford Lost Cherry', 'Kazakh Borz', 'Creed Aventus', 'Baccarat 540',
+    'YSL Black Opium', 'Golden Borz', 'Bleu de Chanel', 'Tom Ford Oud Wood', 'Lattafa Khamrah', 'Chechen Borz',
+    'Versace Eros', 'Kilian Good Girl', 'Parfums de Marly Layton', 'Creed Ice', 'Delina Exclusif', 'Classic Borz']
+    .map(n => PRODUCTS.find(p => p.name === n)).filter(Boolean);
+  const rows = mobile
+    ? [[[104, 144], [120, 168], [96, 130], [116, 156], [104, 140]], [[112, 150], [98, 134], [124, 172], [104, 142], [110, 150]]]
+    : [[[104, 146], [124, 172], [100, 136], [118, 160], [110, 152]],
+       [[116, 160], [100, 140], [128, 178], [106, 146], [120, 166]],
+       [[108, 150], [126, 174], [100, 138], [118, 162], [104, 144]]];
+  let n = 0;
+  rig.replaceChildren(...rows.map((row, ri) => h('div', { class: 'wall__row', 'data-depth': String(ri + 1) },
+    row.map(([w, hh]) => {
+      const p = pick[n++ % pick.length];
+      const b = boxEl(p, { mini: true, flippable: false });
+      b.style.setProperty('--w', Math.round(w * k) + 'px');
+      b.style.setProperty('--h', Math.round(hh * k) + 'px');
+      b.style.setProperty('--d', Math.round(40 * k) + 'px');
+      b.style.setProperty('--by', (-20 - (n % 3) * 6) + 'deg');
+      return h('div', { class: 'wall__slot', 'data-pull': '', style: '--i:' + (n + ri) }, b);
+    }))));
+}
+function initWallMotion() {
+  const hero = $('.hero');
+  const rig = $('[data-wall-rig]');
+  if (!rig || reduced()) return;
+  let visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+
+  // коробки по очереди «выдвигаются» с полки
+  setInterval(() => {
+    if (!visible || document.hidden) return;
+    const boxes = $$('.wall .box3d', rig);
+    const b = boxes[Math.floor(Math.random() * boxes.length)];
+    if (!b) return;
+    b.classList.add('is-pulled');
+    setTimeout(() => b.classList.remove('is-pulled'), 1500);
+  }, 2200);
+
+  if (!HOVER.matches) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const rows = () => $$('.wall__row', rig);
+  window.addEventListener('pointermove', e => {
+    if (!visible || window.innerWidth < 1024) return;
+    tx = e.clientX / window.innerWidth * 2 - 1;
+    ty = e.clientY / window.innerHeight * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
+  function loop() {
+    cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
+    rig.style.transform = `rotateY(${(-14 + cx * 5).toFixed(2)}deg) rotateX(${(5 - cy * 4).toFixed(2)}deg)`;
+    rows().forEach(r => {
+      const d = Number(r.dataset.depth);
+      r.style.transform = `translate3d(${(cx * d * 9).toFixed(1)}px, ${(cy * d * 5).toFixed(1)}px, ${d * 14}px)`;
+    });
+    raf = (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(loop) : 0;
+  }
+}
+
+/* =============================================================
+   2+1: иллюстрация
+   ============================================================= */
+function renderPromoBoxes() {
+  const wrap = $('[data-promo-boxes]');
+  const items = [['Creed Aventus', '18 000 ₸'], ['Dior Sauvage', '15 000 ₸'], ['Bleu de Chanel', 'в подарок']];
+  const nodes = [];
+  items.forEach(([name, lbl], i) => {
+    const p = PRODUCTS.find(x => x.name === name);
+    const b = boxEl(p, { mini: true, flippable: false });
+    if (i === 2) b.classList.add('is-gift');
+    nodes.push(h('div', { class: 'pb' + (i === 2 ? ' pb--gift' : ''), 'data-pull': '', style: '--i:' + i }, b, h('span', { class: 'pb__lbl', text: lbl })));
+  });
+  wrap.replaceChildren(...nodes);
+}
+
+/* =============================================================
+   ПОДБОР АРОМАТА
+   ============================================================= */
+const QUIZ = [
+  { key: 'who', q: 'Для кого аромат?', opts: [['m', 'Ему', 'мужские и универсальные'], ['f', 'Ей', 'женские и универсальные'], ['u', 'Любой', 'подойдёт и ему, и ей']] },
+  { key: 'season', q: 'Какое время года?', opts: [['warm', 'Весна и лето', 'лёгкие, свежие'], ['cold', 'Осень и зима', 'тёплые, плотные'], ['all', 'Круглый год', 'универсально']] },
+  { key: 'char', q: 'Какой характер ближе?', opts: [['fresh', 'Свежий', 'цитрусы, море, чистота'], ['sweet', 'Сладкий', 'ваниль, фрукты, пралине'], ['woody', 'Древесный', 'кедр, сандал, уд'], ['spicy', 'Пряный', 'перец, табак, специи']] },
+  { key: 'when', q: 'Для какого случая?', opts: [['day', 'На каждый день', 'офис, учёба, прогулки'], ['evening', 'На вечер', 'встречи, ужин'], ['special', 'Особый случай', 'праздник, свидание']] }
+];
+const quiz = { step: 0, ans: {} };
+function scoreProduct(p, a) {
+  let s = 0;
+  if (a.who === 'm') { if (p.gender === 'm') s += 4; else if (p.gender === 'u') s += 2; else return -1; }
+  if (a.who === 'f') { if (p.gender === 'f') s += 4; else if (p.gender === 'u') s += 2; else return -1; }
+  if (a.who === 'u') s += p.gender === 'u' ? 3 : 1;
+  const hasSeason = p.tags.includes('warm') || p.tags.includes('cold');
+  if (a.season === 'all') s += hasSeason ? 0.5 : 1;
+  else s += p.tags.includes(a.season) ? 2 : (hasSeason ? 0 : 1);
+  if (p.tags.includes(a.char)) s += 5;
+  if (p.tags.includes(a.when)) s += 2;
+  if (p.notes.length) s += 0.5;
+  return s;
+}
+function quizResults(a) {
+  return PRODUCTS.map(p => ({ p, s: scoreProduct(p, a) }))
+    .filter(x => x.s >= 0)
+    .sort((x, y) => y.s - x.s || x.p.order - y.p.order)
+    .slice(0, 3).map(x => x.p);
+}
+function renderQuiz() {
+  const box = $('[data-quiz]');
+  if (quiz.step >= QUIZ.length) return renderQuizResult(box);
+  const Q = QUIZ[quiz.step];
+  const prog = h('div', { class: 'qz__prog', 'aria-hidden': 'true' }, QUIZ.map((_, i) => h('i', { class: i <= quiz.step ? 'on' : '' })));
+  box.replaceChildren(...[
+    h('div', { class: 'qz__top' },
+      h('span', { class: 'qz__step', text: 'Вопрос ' + (quiz.step + 1) + ' из ' + QUIZ.length }),
+      prog
+    ),
+    h('h3', { class: 'qz__q', text: Q.q, tabindex: '-1' }),
+    h('div', { class: 'qz__opts' }, Q.opts.map(([v, t, sub]) =>
+      h('button', { class: 'qz__opt' + (quiz.ans[Q.key] === v ? ' is-on' : ''), type: 'button', 'data-qv': v }, h('b', { text: t }), h('span', { text: sub }))
+    )),
+    quiz.step > 0 ? h('div', { style: 'margin-top:14px' }, h('button', { class: 'qz__back', type: 'button', 'data-qback': '' , text: '← Назад к прошлому вопросу' })) : null
+  ].filter(Boolean));
+}
+function renderQuizResult(box) {
+  const res = quizResults(quiz.ans);
+  const names = res.map(p => p.name);
+  const labels = QUIZ.map(Q => (Q.opts.find(o => o[0] === quiz.ans[Q.key]) || [])[1]).filter(Boolean).join(' · ');
+  const res3 = h('div', { class: 'qz__res' }, res.map((p, i) => cardEl(p, i)));
+  box.replaceChildren(
+    h('div', { class: 'qz__top' }, h('span', { class: 'qz__step', text: 'Готово!' }), h('div', { class: 'qz__prog', 'aria-hidden': 'true' }, QUIZ.map(() => h('i', { class: 'on' })))),
+    h('h3', { class: 'qz__q', text: 'Тебе подойдут эти три', tabindex: '-1' }),
+    h('p', { class: 'qz__why', text: 'Твой выбор: ' + labels }),
+    res3,
+    h('div', { class: 'qz__actions' },
+      h('button', { class: 'btn btn--primary', type: 'button', 'data-qall': '' }, icon('i-gift'), 'Все 3 в корзину · один в подарок'),
+      h('a', { class: 'btn btn--wa', href: waLink('Здравствуйте! Прошёл подбор на сайте (' + labels + '). Мне подошли: ' + names.join(', ') + '. Подскажите, что из этого лучше выбрать?'), target: '_blank', rel: 'noopener' },
+        h('span', { class: 'wa-dot' }, icon('i-wa')), 'Спросить в WhatsApp'),
+      h('button', { class: 'btn btn--ghost', type: 'button', 'data-qreset': '' }, 'Пройти заново')
+    )
+  );
+  observeReveal(box);
+}
+
+/* =============================================================
+   ПОЯВЛЕНИЕ БЛОКОВ
+   ============================================================= */
+let io = null;
+function observeReveal(root = document) {
+  const els = $$('[data-pull]:not(.in), [data-lines]:not(.in)', root);
+  if (root !== document && root.matches && root.matches('[data-pull]:not(.in)')) els.push(root);
+  if (!('IntersectionObserver' in window) || reduced()) { els.forEach(el => el.classList.add('in')); return; }
+  if (!io) io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+}
+function prepLines() {
+  $$('[data-lines]').forEach(el => $$('.ln', el).forEach((ln, i) => ln.style.setProperty('--i', i)));
+}
+
+/* =============================================================
+   СОБЫТИЯ
+   ============================================================= */
+function bindEvents() {
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const add = t.closest('[data-add]');
+    if (add) {
+      e.preventDefault();
+      const card = add.closest('.card');
+      const box = add.closest('.box3d') || (card && card.querySelector('.box3d'));
+      addToCart(add.dataset.add, box);
+      hideHint();
+      if (add.classList.contains('btn-add')) {
+        add.classList.add('is-added');
+        add.replaceChildren(icon('i-check'), 'Добавлено');
+        clearTimeout(add._t);
+        add._t = setTimeout(() => { add.classList.remove('is-added'); add.replaceChildren(icon('i-plus'), 'В корзину'); }, 1400);
+      }
+      return;
+    }
+    const box = t.closest('.box3d[data-flip]');
+    if (box && !HOVER.matches) { setFlip(box, !box.classList.contains('is-flipped')); hideHint(); return; }
+
+    if (t.closest('[data-open-cart]')) { openCart(); return; }
+    if (t.closest('[data-close-cart]')) { closeCart(); return; }
+    if (t.closest('[data-open-menu]')) { openMenu(); return; }
+    if (t.closest('[data-close-menu]')) { closeMenu(false); return; }
+
+    const qb = t.closest('[data-qty]');
+    if (qb) { const id = qb.dataset.id; setQty(id, (cart[id] || 0) + Number(qb.dataset.qty)); return; }
+    const del = t.closest('[data-del]');
+    if (del) { setQty(del.dataset.del, 0); return; }
+
+    const tab = t.closest('[data-cat]');
+    if (tab) {
+      catState.cat = tab.dataset.cat;
+      $$('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b === tab)));
+      renderCatalog(true);
+      return;
+    }
+    if (t.closest('[data-more]')) { renderCatalog(false); return; }
+
+    const qv = t.closest('[data-qv]');
+    if (qv) {
+      quiz.ans[QUIZ[quiz.step].key] = qv.dataset.qv;
+      quiz.step++;
+      renderQuiz();
+      const q = $('[data-quiz] .qz__q'); if (q) q.focus({ preventScroll: true });
+      if (quiz.step >= QUIZ.length) $('#quiz').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    if (t.closest('[data-qback]')) { quiz.step = Math.max(0, quiz.step - 1); renderQuiz(); return; }
+    if (t.closest('[data-qreset]')) { quiz.step = 0; quiz.ans = {}; renderQuiz(); return; }
+    if (t.closest('[data-qall]')) {
+      const res = quizResults(quiz.ans);
+      const boxes = $$('[data-quiz] .card .box3d');
+      res.forEach((p, i) => setTimeout(() => addToCart(p.id, boxes[i]), i * 180));
+      return;
+    }
+  });
+
+  // клавиатура: Enter/Пробел переворачивают коробку
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (document.documentElement.classList.contains('cart-open')) closeCart();
+      if (document.documentElement.classList.contains('menu-open')) closeMenu();
+      return;
+    }
+    const box = e.target.closest && e.target.closest('.box3d[data-flip]');
+    if (box && e.target === box && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      setFlip(box, !box.classList.contains('is-flipped'));
+    }
+  });
+  // ПК: убрать подсказку после первого наведения на коробку полки
+  $('[data-shelf-track]').addEventListener('pointerenter', hideHint, { once: true });
+
+  bindTilt(document);
+
+  const search = $('[data-search]');
+  let st;
+  search.addEventListener('input', () => {
+    clearTimeout(st);
+    st = setTimeout(() => { catState.q = search.value; renderCatalog(true); }, 140);
+  });
+  $('[data-sort]').addEventListener('change', e => { catState.sort = e.target.value; renderCatalog(true); });
+
+  const form = $('[data-order]');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = $('[data-order-ok]');
+    if (form.website.value) { ok.textContent = 'Спасибо! Заказ отправлен.'; return; } // бот
+    if (!calcCart().count) return;
+    if (!validate(form)) return;
+    const order = buildOrder(form);
+    sendOrder(order).then(() => {
+      ok.textContent = 'Открыли WhatsApp с готовым заказом — нажми там «Отправить». Если окно не открылось, напиши нам: +7 700 945 95 95.';
+    });
+  });
+  ['name', 'phone', 'city'].forEach(k => form[k].addEventListener('input', () => {
+    if (form[k].getAttribute('aria-invalid') === 'true') { form[k].setAttribute('aria-invalid', 'false'); $('[data-err="' + k + '"]', form).textContent = ''; }
+  }));
+
+  const hdr = $('[data-hdr]');
+  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) closeMenu(false); });
+}
+
+/* =============================================================
+   СТАРТ
+   ============================================================= */
+function init() {
+  // ссылки WhatsApp с готовым текстом
+  const WA_TEXT = {
+    hello: 'Здравствуйте! Хочу заказать парфюм с сайта Aslan Parfum.',
+    route: 'Здравствуйте! Подскажите, пожалуйста, адрес бутика Aslan Parfum в Караганде.'
+  };
+  $$('[data-wa]').forEach(a => { a.href = waLink(WA_TEXT[a.dataset.wa] || WA_TEXT.hello); });
+  $$('[data-wb]').forEach(a => { a.href = WB_URL; });
+
+  const emptyBox = $('[data-empty-box]');
+  if (emptyBox) emptyBox.replaceWith(boxEl(PRODUCTS[0], { mini: true, flippable: false }));
+
+  renderWall();
+  renderShelf();
+  renderTabs();
+  renderCatalog(true);
+  renderPromoBoxes();
+  renderQuiz();
+  renderCart();
+  prepLines();
+  bindEvents();
+  initShelfPin();
+  initWallMotion();
+  observeReveal(document);
+  // hero проявляется сразу
+  requestAnimationFrame(() => { const t = $('.hero__title'); if (t) t.classList.add('in'); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+</body>
+</html>
