@@ -7,16 +7,16 @@
 <meta name="description" content="Парфюм, который дарит воспоминания. Ароматы по мотивам мировых брендов, 30 мл от 15 000 ₸. Акция 2+1 на весь прайс, бесплатная доставка по Казахстану. Заказ в WhatsApp.">
 <meta name="theme-color" content="#0F1C5C">
 
-<!-- Open Graph (превью в WhatsApp / Instagram).
-     TODO(Влад): после публикации на GitHub Pages заменить USERNAME на свой логин,
-     чтобы ссылка на картинку была полной — мессенджеры не понимают относительные пути. -->
+<!-- Open Graph (превью в WhatsApp / Telegram / Instagram). Ссылки полные: мессенджеры не понимают относительные пути.
+     Если сайт переедет на свой домен — поменять адреса ниже (canonical, og:url, og:image). -->
+<link rel="canonical" href="https://gul007493.github.io/aslan/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Aslan Parfum">
 <meta property="og:title" content="Aslan Parfum — Парфюм, который дарит воспоминания">
 <meta property="og:description" content="106 ароматов по 30 мл от 15 000 ₸ · Акция 2+1 · Бесплатная доставка по Казахстану · Караганда">
-<meta property="og:url" content="https://USERNAME.github.io/aslan-parfum/">
-<meta property="og:image" content="https://USERNAME.github.io/aslan-parfum/images/og-cover.jpg">
+<meta property="og:url" content="https://gul007493.github.io/aslan/">
+<meta property="og:image" content="https://gul007493.github.io/aslan/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -125,7 +125,10 @@ button{-webkit-tap-highlight-color:transparent}
 .lang-btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font:800 13px/1 var(--ff-t);letter-spacing:.08em;cursor:pointer;transition:border-color .25s}
 .lang-btn:hover{border-color:var(--navy)}
 .btn.btn--lang{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-@media(max-width:399px){.cart-btn__lbl{display:none}.cart-btn{padding:0 10px}.lang-btn{padding:0 9px;letter-spacing:.04em}}
+/* телефон: корзина и так есть в нижней панели — в шапке только иконка со счётчиком */
+@media(max-width:639px){.cart-btn__lbl{display:none}.cart-btn{padding:0 10px}}
+@media(max-width:399px){.lang-btn{padding:0 9px;letter-spacing:.04em}.menu-btn{padding:0 13px}.menu-btn__lbl{display:none}.hdr__act{gap:6px}}
+@media(max-width:339px){.logo__txt{display:none}}
 @media(min-width:1024px){
   :root{--hdr:72px}
   .nav{display:flex;gap:26px;margin-right:8px}
@@ -674,8 +677,8 @@ html.js [data-pull].in{opacity:1;transform:none}
         <span class="cart-btn__lbl">Корзина</span>
         <span class="cart-count" data-cart-count>0</span>
       </button>
-      <button class="menu-btn" type="button" data-open-menu aria-expanded="false" aria-controls="menu">
-        <span class="menu-btn__ic" aria-hidden="true"><i></i><i></i></span>Меню
+      <button class="menu-btn" type="button" data-open-menu aria-expanded="false" aria-controls="menu" aria-label="Меню">
+        <span class="menu-btn__ic" aria-hidden="true"><i></i><i></i></span><span class="menu-btn__lbl">Меню</span>
       </button>
     </div>
   </div>
